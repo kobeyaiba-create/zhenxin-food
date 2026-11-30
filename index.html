@@ -770,13 +770,15 @@ function render(){lastRender=Date.now();
   $("#cuiList").innerHTML=uniq([...BASE_CUI,...items.map(r=>r.cuisine)]).map(c=>`<option value="${esc(c)}">`).join("");
 
   const q=F.q.trim().toLowerCase();const QV=q?qVariants(q):[];
-  let rows=base.filter(r=>(F.zone!=="b500"||r.award_500)&&(F.zone!=="viral"||viral(r)?.hot)&&(F.zone!=="mich"||r.michelin)&&(F.zone!=="fresh"||r.fresh)&&(!F.dish||hasDish(r,F.dish))&&(!F.cat||r.category===F.cat)&&(!F.cui||r.cuisine===F.cui)&&(!F.svc||r.service===F.svc)&&(!F.low||r.sponsor_risk==="低")&&(!F.visited||r.visited)&&(!F.noChain||!isChain(r))&&(!F.veg||isVeg(r))&&(!F.meal||meal(r,F.meal))&&(!F.noClosed||!closedWarn(r))&&(!F.today||status(r).today===true)&&(!F.now||status(r).open)
-    &&(!q||(t=>QV.some(v=>t.includes(v)))(r._q??=[r.name,r.address,r.mk,r.verdict,...(r.signature||[]),...(r.menu||[]).flatMap(s=>(s.items||[]).map(i=>i.name))].join(" ").toLowerCase())));
+  const pass=r=>(F.zone!=="b500"||r.award_500)&&(F.zone!=="viral"||viral(r)?.hot)&&(F.zone!=="mich"||r.michelin)&&(F.zone!=="fresh"||r.fresh)&&(!F.dish||hasDish(r,F.dish))&&(!F.cat||r.category===F.cat)&&(!F.cui||r.cuisine===F.cui)&&(!F.svc||r.service===F.svc)&&(!F.low||r.sponsor_risk==="低")&&(!F.visited||r.visited)&&(!F.noChain||!isChain(r))&&(!F.veg||isVeg(r))&&(!F.meal||meal(r,F.meal))&&(!F.noClosed||!closedWarn(r))&&(!F.today||status(r).today===true)&&(!F.now||status(r).open)
+    &&(!q||(t=>QV.some(v=>t.includes(v)))(r._q??=[r.name,r.address,r.mk,r.verdict,...(r.signature||[]),...(r.menu||[]).flatMap(s=>(s.items||[]).map(i=>i.name))].join(" ").toLowerCase()));
+  let rows=base.filter(pass),xCity=0;
+  if(q&&!rows.length){const o=items.filter(pass);if(o.length){rows=o;xCity=1}}
   const altR=x=>{const a=(x.alt_ratings||[]).find(a=>a.rating!=null);return a?a.rating/10-1:-2};
   const s={rating:(a,b)=>(b.google_rating??altR(b))-(a.google_rating??altR(a))||(b.review_count??0)-(a.review_count??0),
     reviews:(a,b)=>(b.review_count??-1)-(a.review_count??-1),zx:(a,b)=>(zx(b)?.n??-1)-(zx(a)?.n??-1)||(b.review_count??0)-(a.review_count??0),priceLo:(a,b)=>priceLo(a.price)-priceLo(b.price),name:(a,b)=>a.name.localeCompare(b.name,"zh-Hant")}[F.sort];
   rows.sort(F.zone==="b500"?(a,b)=>(b.award_500?.bowls||0)-(a.award_500?.bowls||0)||s(a,b):F.zone==="viral"?(a,b)=>viral(b).score-viral(a).score:F.zone==="mich"?(a,b)=>(MT[b.michelin?.t]||0)-(MT[a.michelin?.t]||0)||s(a,b):s);
-  $("#count").textContent=`${F.city==="全部"?"全部縣市":F.city}${F.dist?"・"+F.dist.replace("|"," "):""}：符合 ${rows.length} 家（共 ${items.length} 家）`;
+  $("#count").textContent=xCity?`${F.city==="全部"?"全部縣市":F.city}${F.dist?"・"+F.dist.replace("|"," "):""}找不到「${F.q.trim()}」，改顯示其他縣市：符合 ${rows.length} 家`:`${F.city==="全部"?"全部縣市":F.city}${F.dist?"・"+F.dist.replace("|"," "):""}：符合 ${rows.length} 家（共 ${items.length} 家）`;
   const sig=JSON.stringify(F);
   $("#stMatch").textContent=rows.length.toLocaleString();$("#stAll").textContent=`${F.city==="全部"?"全部縣市":F.city}${F.dist?"・"+F.dist.replace("|"," "):""}・共 ${items.length.toLocaleString()} 家`;
   $("#stOpen").textContent=base.filter(r=>status(r).open).length.toLocaleString();$("#stOpenTxt").textContent=F.now?"✓ 已篩選・點我取消":"點我只看營業中";$("#stOpenBtn").classList.toggle("on",!!F.now);
@@ -955,7 +957,7 @@ function card(r){
   ${coverHtml(r,big)}
   <div class="cb">
     <h3 class="c-name">${esc(r.name)}</h3>
-    <div class="where"><span>📍 ${F.city==="全部"?esc(r.city.replace(/[市縣]$/,""))+" ":""}${esc(r.district)}</span>${r.price&&priceLo(r.price)<1e9?`<span>💵 ${esc(r.price)}</span>`:""}<span class="open ${st.cls}">${st.txt}</span></div>
+    <div class="where"><span>📍 ${F.city==="全部"||r.city!==F.city?esc(r.city.replace(/[市縣]$/,""))+" ":""}${esc(r.district)}</span>${r.price&&priceLo(r.price)<1e9?`<span>💵 ${esc(r.price)}</span>`:""}<span class="open ${st.cls}">${st.txt}</span></div>
     ${bd.length?`<div class="bdg">${bd.slice(0,big?5:3).map(([c,t])=>`<span class="bd ${c}">${t}</span>`).join("")}</div>`:""}
     ${r.verdict?`<p class="verdict q">${esc(r.verdict)}</p>`:""}
     ${(r.signature||[]).length?`<div class="hash">${r.signature.slice(0,big?5:3).map(x=>`<span>#${esc(x)}</span>`).join("")}</div>`:""}
