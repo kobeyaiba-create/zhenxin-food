@@ -582,7 +582,7 @@ body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
 
 <script>
 const $=s=>document.querySelector(s);
-const BASE_CATS=["拉麵","日式料理","排餐","鐵板燒","火鍋","韓式","炒飯","中式","海鮮","台式小吃","西式"];
+const BASE_CATS=["拉麵","日式料理","排餐","鐵板燒","燒烤","火鍋","韓式","炒飯","中式","海鮮","台式小吃","西式"];
 const BASE_CUI=["日式","台式","韓式","中式","港式","美式","義式","泰式"];
 const DISHES=["牛肉麵","日式拉麵","拌麵","滷肉飯","肉羹麵","肉圓","炒飯","擔仔麵","米糕","鍋燒意麵","餛飩","水餃","小籠包","鴨肉飯","雞肉飯","豬腳","臭豆腐","粄條","米粉","擀麵","鰻魚飯","丼飯","咖哩","壽司","牛排","燒肉","羊肉爐","麻辣鍋","烤鴨","港式點心","炸雞","水煎包","碗粿","蚵仔煎"];
 const DISH_SYN={"滷肉飯":["滷肉飯","魯肉飯","肉燥飯"],"肉羹麵":["肉羹","肉焿","肉庚"],"小籠包":["小籠包","湯包"],"擀麵":["擀麵","桿麵"],"港式點心":["港點","港式點心","飲茶","燒賣","蝦餃","腸粉","叉燒包","流沙包","奶黃包","茶樓","點點心","添好運"],"鴨肉飯":["鴨肉飯","鴨肉麵","鴨肉冬粉"],"粄條":["粄條","板條"],"麻辣鍋":["麻辣鍋","麻辣火鍋"],"丼飯":["丼"],"燒肉":["燒肉","燒烤"],"水餃":["水餃","餃子"],"米糕":["米糕","筒仔米糕"],"雞肉飯":["雞肉飯","火雞肉飯"],"咖哩":["咖哩","咖喱"],"拌麵":["拌麵","伴麵","乾麵","乾拌麵","撈麵"],"牛肉麵":["牛肉麵","牛肉湯麵","牛肉拌麵"]};
@@ -864,7 +864,7 @@ function textToMenu(t){const out=[];let cur=null;
     const[n,p,...rest]=l.split("|").map(s=>s.trim());const pn=p!==undefined&&p!==""&&!isNaN(+p)?+p:null;
     const it={name:n,price:pn};const note=[pn===null&&p?p:"",...rest].filter(Boolean).join("｜");if(note)it.note=note;cur.items.push(it)});
   return out}
-const TINT={"拉麵":1,"日式料理":1,"鐵板燒":2,"排餐":2,"火鍋":4,"韓式":4,"炒飯":5,"中式":5,"台式小吃":2,"海鮮":3,"西式":6,"早午餐":3,"異國料理":6};
+const TINT={"拉麵":1,"日式料理":1,"鐵板燒":2,"燒烤":4,"排餐":2,"火鍋":4,"韓式":4,"炒飯":5,"中式":5,"台式小吃":2,"海鮮":3,"西式":6,"早午餐":3,"異國料理":6};
 function ratingHtml(r){
   const alt=(r.alt_ratings||[]).filter(a=>a.rating!=null);
   return r.google_rating!=null?`<b>${Number(r.google_rating).toFixed(1)}</b><small>Google ${r.review_count!=null?Number(r.review_count).toLocaleString()+" 則":"評論數未知"}</small>`
@@ -881,7 +881,7 @@ function footHtml(r,full){const tel=r.phone?String(r.phone).replace(/[^\d+]/g,""
     ${full&&assets?`<button class="btn" type="button" data-ph="${esc(r._id)}">加照片</button>`:""}
     ${full&&canWrite?`<button class="btn" type="button" data-visit="${esc(r._id)}">${r.visited?"取消吃過":"標記吃過"}</button><button class="btn" type="button" data-edit="${esc(r._id)}">編輯</button>`:""}
   </div>`}
-const EMO={"拉麵":"🍜","日式料理":"🍣","排餐":"🥩","鐵板燒":"🍳","火鍋":"🍲","韓式":"🌶️","炒飯":"🍚","中式":"🥟","海鮮":"🦐","台式小吃":"🍢","西式":"🍝","早午餐":"🥞","異國料理":"🍛"};
+const EMO={"拉麵":"🍜","日式料理":"🍣","排餐":"🥩","鐵板燒":"🍳","燒烤":"🔥","火鍋":"🍲","韓式":"🌶️","炒飯":"🍚","中式":"🥟","海鮮":"🦐","台式小吃":"🍢","西式":"🍝","早午餐":"🥞","異國料理":"🍛"};
 const GRAD={1:["#ff8a5c","#ff5a7a"],2:["#ffc23d","#ff8a3d"],3:["#4db8ff","#3dd6b0"],4:["#ff7aa8","#ff5a3c"],5:["#3dd6b0","#a8e05f"],6:["#8b6cff","#ff7aa8"]};
 const kfmt=n=>n>=10000?(n/10000).toFixed(1).replace(/\.0$/,"")+"萬":Number(n).toLocaleString();
 function lateNight(r){const h=r.hours;if(!h)return false;const v=h[DK[tpeNow().d]];return segs(v).some(([a,b])=>b>=23*60+30)}
