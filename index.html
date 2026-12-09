@@ -692,7 +692,7 @@ function rareSig(r){if(sigDfFor!==items.length){sigDf=new Map();items.forEach(x=
   return uniq((r.signature||[]).map(sigKey)).filter(k=>k.length>=4&&(sigDf.get(k)||0)<=2&&!/^(拉麵|叉燒|唐揚雞|炒飯|滷肉飯|牛肉麵|咖哩飯|義大利麵)$/.test(k)).slice(0,3)}
 function chainN(r){if(chainCntFor!==items.length){chainCnt=new Map();items.forEach(x=>{if(!isChain(x))return;const k=x._bk||brandKey(x.name);chainCnt.set(k,(chainCnt.get(k)||0)+1)});chainCntFor=items.length}
   const nm=String(r.name||"").toLowerCase();if(KNOWN_CHAINS.some(b=>nm.includes(b)))return 99;return chainCnt.get(r._bk||brandKey(r.name))||2}
-/* 真心指數：評分×評論數（貝氏修正）＋星等分布＋近期趨勢＋業配風險 */
+/* 真心指數：評分×評論數（貝氏修正）＋星等分布＋近期趨勢＋CP值(±10)＋業配風險 */
 function zx(r){
   if(r._zx!==undefined&&r._zxK===itemsVer)return r._zx;r._zxK=itemsVer;
   const R=r.google_rating,v=r.review_count||0;
@@ -720,6 +720,13 @@ function zx(r){
   const rare=ch?[]:rareSig(r);if(rare.length)u+=Math.min(8,rare.length*4),hit.unshift(...rare.map(x=>"獨門："+x));
   const fl=ch?[]:uniq(([...(r.signature||[]),r.verdict].join(" ").match(FLAVOR_RE)||[]));if(fl.length)u+=Math.min(8,fl.length*4),hit.unshift(...fl.map(x=>"特殊風味："+x));u=Math.min(20,u);
   if(u)parts.push(["特色感",hit.length?hit.slice(0,4).join("、"):(r.fresh==="special"?"特色小店":"有招牌菜"),u]),sc+=u;
+  if(r.pt){const[t,src,px]=r.pt,lab=["","平價","中等價位","偏貴","高價"][t],how=src==="p"?`每人約 NT$${px}`:src==="m"?`依菜單價推估約 NT$${px}`:src==="k"?"評論提到":"依店型推估";
+    let d=0,why="";
+    if(t===1){d=bay>=4.4?6:bay>=4.2?4:bay>=4.0?2:0;why=d?"便宜又好吃":"便宜但評分普通"}
+    else if(t===2){d=bay>=4.5?3:bay>=4.3?1:0;why=d?"價位合理、評分高":"價位合理"}
+    else if(t===3){d=bay>=4.6?-3:-5;why=bay>=4.6?"好吃但偏貴":"偏貴、評分撐不起價格"}
+    else{d=bay>=4.6?-7:-10;why=bay>=4.6?"好吃有特色但價格高":"價格高、評分撐不起價格"}
+    parts.push(["CP值",`${lab}（${how}）→ ${why}`,d]);sc+=d}else parts.push(["CP值","價位資料不足，不加減分",0]);
   if(ch){const d=cn>=10?-15:cn>=5?-10:-6;parts.push(["連鎖店",cn>=10?"大型連鎖":`連鎖（約 ${cn} 家）`,d]);sc+=d}
   if((String(r.name).match(/[｜|／\/]/g)||[]).length>=2){parts.push(["行銷味","店名塞滿關鍵字",-4]);sc-=4}
   if(R>=4.8&&v<300){parts.push(["假高分風險","高分但評論數少",-6]);sc-=6}
@@ -731,7 +738,7 @@ function zx(r){
 }
 const ZXC=n=>n>=70?"z1":n>=60?"z2":n>=50?"z3":"z4";
 function zxHtml(r){const z=zx(r);if(!z)return "";
-  return `<div class="zx"><div class="zxh"><span class="zxn ${ZXC(z.n)}">${z.n}</span><div><b>真心指數・${z.g}</b><small>評分可信度、星等分布、近期趨勢、特色感、連鎖與業配風險</small></div></div>
+  return `<div class="zx"><div class="zxh"><span class="zxn ${ZXC(z.n)}">${z.n}</span><div><b>真心指數・${z.g}</b><small>評分可信度、星等分布、近期趨勢、特色感、CP值、連鎖與業配風險</small></div></div>
   <ul>${z.parts.map(([k,t,d])=>`<li><span>${esc(k)}</span><span>${esc(t)}</span><b class="${d>0?"p":d<0?"m":""}">${k==="評分可信度"?d:d===0?"註":(d>0?"+":"")+d}</b></li>`).join("")}</ul>
   ${z.polar?`<p class="zxw">⚠️ 評價兩極：喜歡的人很愛、踩雷的人也不少，看看負評在罵什麼再決定。</p>`:""}</div>`}
 /* 我的口味筆記（存在這支手機） */
