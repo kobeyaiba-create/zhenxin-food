@@ -697,11 +697,11 @@ function zx(r){
   if(r._zx!==undefined&&r._zxK===itemsVer)return r._zx;r._zxK=itemsVer;
   const R=r.google_rating,v=r.review_count||0;
   if(R==null||v<5||closedWarn(r))return r._zx=null;
-  const m=150,C=4.1,bay=(v*R+m*C)/(v+m);
+  const rv=r.rv&&r.rv[0],m=150,C=4.1,Re=Math.min(R>=5&&v>=100?4.7:9,R-(rv==='G'?.5:rv==='R'?.3:0)),bay=(v*Re+m*C)/(v+m);
   const parts=[];let sc=30+Math.max(0,Math.min(40,(bay-3.8)/(4.8-3.8)*40));
   const ch=isChain(r),cn=ch?chainN(r):0;
   if(cn>=10){const o=sc;sc*=.8;parts.push(["評分可信度",`${Number(R).toFixed(1)} 星、${kfmt(v)} 則 → 可信評分 ${bay.toFixed(2)}（大型連鎖打 8 折）`,Math.round(sc)])}else
-  parts.push(["評分可信度",`${Number(R).toFixed(1)} 星、${kfmt(v)} 則 → 可信評分 ${bay.toFixed(2)}`,Math.round(sc)]);
+  parts.push(["評分可信度",`${Number(R).toFixed(1)} 星、${kfmt(v)} 則${Re<R?`（扣除灌水估 ${Re.toFixed(1)} 星）`:""} → 可信評分 ${bay.toFixed(2)}`,Math.round(sc)]);
   let polar=false;
   const hs=(r.hist||[]).filter(x=>Array.isArray(x.h)&&x.h.length===5);
   if(hs.length){const h=hs[hs.length-1].h,t=h.reduce((a,b)=>a+b,0);
@@ -729,8 +729,15 @@ function zx(r){
     parts.push(["CP值",`${lab}（${how}）→ ${why}`,d]);sc+=d}else parts.push(["CP值","價位資料不足，不加減分",0]);
   if(ch){const d=cn>=10?-15:cn>=5?-10:-6;parts.push(["連鎖店",cn>=10?"大型連鎖":`連鎖（約 ${cn} 家）`,d]);sc+=d}
   if((String(r.name).match(/[｜|／\/]/g)||[]).length>=2){parts.push(["行銷味","店名塞滿關鍵字",-4]);sc-=4}
-  if(R>=4.8&&v<300){parts.push(["假高分風險","高分但評論數少",-6]);sc-=6}
-  if(/打卡|送.{0,4}(小菜|飲料|甜點|招待)|五星.{0,4}(送|折)|好評.{0,3}(送|折)/.test([r.verdict,r.sponsor_note,...(r.cons||[])].join(" "))){parts.push(["假高分風險","有打卡／好評送",-8]);sc-=8}
+  const fk=(k,t,d)=>{parts.push([k,t,d]);sc+=d};
+  if(rv==="G")fk("灌水評論","Google 已偵測到可疑高分評論並移除／暫停評論（星等先扣 0.5）",-10);
+  else if(rv==="R")fk("灌水評論",`有「五星好評送東西」：${r.rv[1]||""}（星等先扣 0.3）`,-6);
+  else if(rv==="C")fk("打卡送","有打卡送贈品活動，評價可能偏高",-3);
+  if(R>=4.8&&v<300)fk("假高分風險","高分但評論數少",-6);
+  else if(R>=5&&v>=100)fk("假高分風險",`滿分 5.0 且有 ${kfmt(v)} 則評論，極不自然`,-8);
+  else if(R>=4.9&&v>=1000)fk("假高分風險",`4.9 星又有 ${kfmt(v)} 則評論，一般店很難做到`,-6);
+  else if(R>=4.8&&v>=3000)fk("假高分風險",`4.8 星又有 ${kfmt(v)} 則評論，偏高`,-4);
+  {const h=(r.hist||[]).filter(x=>x.n);if(h.length>=2&&R>=4.8){const a=h[h.length-2],b=h[h.length-1],days=(new Date(b.d)-new Date(a.d))/864e5,inc=b.n-a.n;if(days>=5&&inc/days>=Math.max(3,a.n*.004))fk("評論暴增",`${Math.round(days)} 天新增 ${inc} 則且維持 ${R} 星，疑似活動衝評`,-5)}}
   if(isCheapFav(r)){parts.push(["便宜加持",((r.verdict||"").match(CHEAP_RE)||[""])[0]+"：高分有一部分是因為便宜、份量大，不一定是風味特別",-5]);sc-=5}
   const n=Math.round(Math.max(1,Math.min(99,sc*.82+6)));
   const g=n>=70?"必吃":n>=60?"很推":n>=50?"不錯":"普通";
@@ -935,7 +942,7 @@ function closedWarn(r){
 function badges(r){
   if(r._bd&&r._bdK===_nowT)return r._bd;
   const b=[],rc=r.review_count||0,g=r.google_rating||0;
-  const cw=closedWarn(r);if(cw)b.push(["closed","⚠️ "+cw+"？出發前確認"]);
+  const cw=closedWarn(r);if(cw)b.push(["closed","⚠️ "+cw+"？出發前確認"]);if(r.rv)b.push(["down",r.rv[0]==="G"?"🚫 Google 刪除可疑評論":r.rv[0]==="R"?"⚠️ 好評送贈品":"📸 打卡送"]);
   const z=zx(r);if(z)b.push(["zx "+ZXC(z.n),`🎯 真心 ${z.n}・${z.g}`]);if(z&&z.polar)b.push(["down","⚖️ 評價兩極"]);if(isCheapFav(r))b.push(["cheap","💰 便宜加持"]);
   if(r.fresh==="new")b.push(["fresh","🆕 新開"]);else if(r.fresh==="special")b.push(["fresh","✨ 特色小店"]);
   const tr=trend(r);
