@@ -720,7 +720,7 @@ function zx(r){
   const rare=ch?[]:rareSig(r);if(rare.length)u+=Math.min(8,rare.length*4),hit.unshift(...rare.map(x=>"獨門："+x));
   const fl=ch?[]:uniq(([...(r.signature||[]),r.verdict].join(" ").match(FLAVOR_RE)||[]));if(fl.length)u+=Math.min(8,fl.length*4),hit.unshift(...fl.map(x=>"特殊風味："+x));u=Math.min(20,u);
   if(u)parts.push(["特色感",hit.length?hit.slice(0,4).join("、"):(r.fresh==="special"?"特色小店":"有招牌菜"),u]),sc+=u;
-  if(r.pt){const[t,src,px]=r.pt,lab=["","平價","中等價位","偏貴","高價"][t],how=src==="p"?`每人約 NT$${px}`:src==="m"?`依菜單價推估約 NT$${px}`:src==="k"?"評論提到":"依店型推估";
+  if(r.pt){const[t,src,px]=r.pt,lab=["","平價","中等價位","偏貴","高價"][t],how=src==="p"?`每人約 NT$${px}`:src==="m"?`依菜單價推估約 NT$${px}`:src==="G"?"Google 價格等級":src==="k"?"評論提到":"依店型推估";
     let d=0,why="";
     if(t===1){d=bay>=4.4?6:bay>=4.2?4:bay>=4.0?2:0;why=d?"便宜又好吃":"便宜但評分普通"}
     else if(t===2){d=bay>=4.5?3:bay>=4.3?1:0;why=d?"價位合理、評分高":"價位合理"}
