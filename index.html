@@ -698,7 +698,7 @@ function zx(r){
   const R=r.google_rating,v=r.review_count||0;
   if(R==null||v<5||closedWarn(r))return r._zx=null;
   const rv=r.rv&&r.rv[0],m=150,C=4.1,Re=Math.min(R>=5&&v>=100?4.7:9,R-(rv==='G'?.5:rv==='R'?.3:0)),bay=(v*Re+m*C)/(v+m);
-  const parts=[];let sc=30+Math.max(0,Math.min(40,(bay-3.8)/(4.8-3.8)*40));
+  const parts=[];let sc=30+Math.max(0,Math.min(45,(bay-3.8)/(4.8-3.8)*45));
   const ch=isChain(r),cn=ch?chainN(r):0;
   if(cn>=10){const o=sc;sc*=.8;parts.push(["評分可信度",`${Number(R).toFixed(1)} 星、${kfmt(v)} 則 → 可信評分 ${bay.toFixed(2)}（大型連鎖打 8 折）`,Math.round(sc)])}else
   parts.push(["評分可信度",`${Number(R).toFixed(1)} 星、${kfmt(v)} 則${Re<R?`（扣除灌水估 ${Re.toFixed(1)} 星）`:""} → 可信評分 ${bay.toFixed(2)}`,Math.round(sc)]);
@@ -718,7 +718,7 @@ function zx(r){
   const txt=[r.verdict,...(r.signature||[]),...(r.pros||[])].join(" ");
   const hit=ch?[]:uniq((txt.match(UNIQ_RE)||[]));let u=Math.min(6,hit.length*2);if(r.fresh==="special")u+=4;
   const rare=ch?[]:rareSig(r);if(rare.length)u+=Math.min(8,rare.length*4),hit.unshift(...rare.map(x=>"獨門："+x));
-  const fl=ch?[]:uniq(([...(r.signature||[]),r.verdict].join(" ").match(FLAVOR_RE)||[]));if(fl.length)u+=Math.min(8,fl.length*4),hit.unshift(...fl.map(x=>"特殊風味："+x));u=Math.min(20,u);
+  const fl=ch?[]:uniq(([...(r.signature||[]),r.verdict].join(" ").match(FLAVOR_RE)||[]));if(fl.length)u+=Math.min(8,fl.length*4),hit.unshift(...fl.map(x=>"特殊風味："+x));u=Math.min(15,Math.round(u*.75));
   if(u)parts.push(["特色感",hit.length?hit.slice(0,4).join("、"):(r.fresh==="special"?"特色小店":"有招牌菜"),u]),sc+=u;
   if(r.pt){const[t,src,px]=r.pt,lab=["","平價","中等價位","偏貴","高價"][t],how=src==="p"?`每人約 NT$${px}`:src==="m"?`依菜單價推估約 NT$${px}`:src==="G"?"Google 價格等級":src==="k"?"評論提到":"依店型推估";
     let d=0,why="";
