@@ -688,8 +688,9 @@ const FLAVOR_RE=/螃蟹|蟹膏|龍蝦|海老|蝦湯|甜蝦|鴨清湯|鴨湯|鴨�
 const UNIQ_RE=/獨特|獨家|獨門|特色|招牌|創意|秘製|祕製|自製|手工|手作|限量|老店|傳承|古早|職人|主廚|無菜單|私房|在地|現做|現煮|現包|現炸|自家|老字號|排隊/g;
 let chainCntFor=-1,chainCnt=null,sigDfFor=-1,sigDf=null;
 const sigKey=s=>String(s||"").replace(/[\s（）()【】・、,，.]/g,"").replace(/^(招牌|特製|經典|人氣)/,"");
-function rareSig(r){if(sigDfFor!==items.length){sigDf=new Map();items.forEach(x=>uniq((x.signature||[]).map(sigKey)).forEach(k=>{if(k.length>=3)sigDf.set(k,(sigDf.get(k)||0)+1)}));sigDfFor=items.length}
-  return uniq((r.signature||[]).map(sigKey)).filter(k=>k.length>=4&&(sigDf.get(k)||0)<=2&&!/^(拉麵|叉燒|唐揚雞|炒飯|滷肉飯|牛肉麵|咖哩飯|義大利麵)$/.test(k)).slice(0,3)}
+const GEN_DISH=/(牛排|豬排|雞排|丼飯|炒飯|炒麵|燴飯|燉飯|吐司|蛋餅|便當|涼麵|拉麵|沾麵|烏龍麵|義大利麵|漢堡|披薩|咖哩|定食|套餐|火鍋|鍋物|小火鍋|湯麵|乾麵|拌麵|飯糰|捲餅|三明治|沙拉|鍋|飯|麵|湯|餅|捲|堡|串)$/;let sigPre=null;
+function rareSig(r){if(sigDfFor!==items.length){sigDf=new Map();sigPre=new Map();items.forEach(x=>uniq((x.signature||[]).map(sigKey)).forEach(k=>{if(k.length>=3)sigDf.set(k,(sigDf.get(k)||0)+1);for(let L=2;L<=4&&L<k.length;L++){const q=k.slice(0,L);sigPre.set(q,(sigPre.get(q)||0)+1)}}));sigDfFor=items.length}
+  return uniq((r.signature||[]).map(sigKey)).filter(k=>k.length>=4&&(sigDf.get(k)||0)<=2&&!/^(拉麵|叉燒|唐揚雞|炒飯|滷肉飯|牛肉麵|咖哩飯|義大利麵)$/.test(k)&&(()=>{const m=k.replace(GEN_DISH,"");if(m===k)return true;if(m.length<2)return false;return (sigPre.get(m.slice(0,4))||0)<=4})()).slice(0,3)}
 function chainN(r){if(chainCntFor!==items.length){chainCnt=new Map();items.forEach(x=>{if(!isChain(x))return;const k=x._bk||brandKey(x.name);chainCnt.set(k,(chainCnt.get(k)||0)+1)});chainCntFor=items.length}
   const nm=String(r.name||"").toLowerCase();if(KNOWN_CHAINS.some(b=>nm.includes(b)))return 99;return chainCnt.get(r._bk||brandKey(r.name))||2}
 /* 真心指數：評分×評論數（貝氏修正）＋星等分布＋近期趨勢＋CP值(±10)＋業配風險 */
@@ -740,6 +741,10 @@ function zx(r){
   else if(R>=4.9&&v>=300)fk("假高分風險",`4.9 星、${kfmt(v)} 則評論，分數偏高`,-4);
   else if(R>=4.8&&v>=3000)fk("假高分風險",`4.8 星又有 ${kfmt(v)} 則評論，偏高`,-4);
   {const h=(r.hist||[]).filter(x=>x.n);if(h.length>=2&&R>=4.8){const a=h[h.length-2],b=h[h.length-1],days=(new Date(b.d)-new Date(a.d))/864e5,inc=b.n-a.n;if(days>=5&&inc/days>=Math.max(3,a.n*.004))fk("評論暴增",`${Math.round(days)} 天新增 ${inc} 則且維持 ${R} 星，疑似活動衝評`,-5)}}
+  {const vt=(r.verdict||"")+" "+r.name,env=vt.match(/景觀|夜景|高空|主題餐廳|主題|貓咪餐廳|貓咪主題|貓狗互動|與貓咪|貓咪互動|貓餐|動漫|娃娃|公會|遊戲室|遊戲區|遊樂|沙坑|網美|拍照|休閒農場|莊園|狐獴|萌寵|餵魚|餵小羊/);
+   if(env){const weak=/普通|分歧|兩極|中上|付景觀費|看點在|重點在|最大賣點|是賣點|斟酌|不突出/.test(r.verdict||"");
+     fk("賣環境",weak?`「${env[0]}」才是主要賣點，評論對餐點本身評價普通或分歧`:`有「${env[0]}」加持，高分有一部分來自環境或體驗，不全是料理`,weak?-12:-5)}
+   const gc=r.google_category||"";if(/餅店|麵包|雪糕|冰|甜品|糕餅|咖啡店|茶館|婚禮|到會|食品製造|食品行|零售/.test(gc)&&!/餐廳|小吃|館/.test(gc))fk("非正餐店",`Google 分類是「${gc}」，主力不是正餐`,-6);}
   if(selfRamen)fk("自助泡麵店","賣的是市售韓國泡麵自己煮，高分多半來自新鮮感和方便，不是料理本身",-16);
   if(isCheapFav(r)){parts.push(["便宜加持",((r.verdict||"").match(CHEAP_RE)||[""])[0]+"：高分有一部分是因為便宜、份量大，不一定是風味特別",-5]);sc-=5}
   const n=Math.round(Math.max(1,Math.min(99,sc*.82+6)));
