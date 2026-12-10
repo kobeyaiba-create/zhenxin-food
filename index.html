@@ -740,6 +740,7 @@ function zx(r){
   {const h=(r.hist||[]).filter(x=>x.n);if(h.length>=2&&R>=4.8){const a=h[h.length-2],b=h[h.length-1],days=(new Date(b.d)-new Date(a.d))/864e5,inc=b.n-a.n;if(days>=5&&inc/days>=Math.max(3,a.n*.004))fk("評論暴增",`${Math.round(days)} 天新增 ${inc} 則且維持 ${R} 星，疑似活動衝評`,-5)}}
   if(isCheapFav(r)){parts.push(["便宜加持",((r.verdict||"").match(CHEAP_RE)||[""])[0]+"：高分有一部分是因為便宜、份量大，不一定是風味特別",-5]);sc-=5}
   const n=Math.round(Math.max(1,Math.min(99,sc*.82+6)));
+  {let o=0;for(let i=1;i<parts.length;i++){const v=Math.round(parts[i][2]*.82);parts[i][2]=v;o+=v}parts[0][2]=n-o;}
   const g=n>=70?"必吃":n>=60?"很推":n>=50?"不錯":"普通";
   return r._zx={n,g,polar,parts};
 }
