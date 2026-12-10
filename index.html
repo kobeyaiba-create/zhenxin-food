@@ -719,6 +719,7 @@ function zx(r){
   const hit=ch?[]:uniq((txt.match(UNIQ_RE)||[]));let u=Math.min(6,hit.length*2);if(r.fresh==="special")u+=4;
   const rare=ch?[]:rareSig(r);if(rare.length)u+=Math.min(8,rare.length*4),hit.unshift(...rare.map(x=>"獨門："+x));
   const fl=ch?[]:uniq(([...(r.signature||[]),r.verdict].join(" ").match(FLAVOR_RE)||[]));if(fl.length)u+=Math.min(8,fl.length*4),hit.unshift(...fl.map(x=>"特殊風味："+x));u=Math.min(15,Math.round(u*.75));
+  const selfRamen=/無人拉麵|自助拉麵|無人式拉麵|智能拉麵|韓國無人|自助泡麵|韓式泡麵/.test(r.name+" "+(r.verdict||""));if(selfRamen)u=0;
   if(u)parts.push(["特色感",hit.length?hit.slice(0,4).join("、"):(r.fresh==="special"?"特色小店":"有招牌菜"),u]),sc+=u;
   if(r.pt){const[t,src,px]=r.pt,lab=["","平價","中等價位","偏貴","高價"][t],how=src==="p"?`每人約 NT$${px}`:src==="m"?`依菜單價推估約 NT$${px}`:src==="G"?"Google 價格等級":src==="k"?"評論提到":"依店型推估";
     let d=0,why="";
@@ -736,8 +737,10 @@ function zx(r){
   if(R>=4.8&&v<300)fk("假高分風險","高分但評論數少",-6);
   else if(R>=5&&v>=100)fk("假高分風險",`滿分 5.0 且有 ${kfmt(v)} 則評論，極不自然`,-8);
   else if(R>=4.9&&v>=1000)fk("假高分風險",`4.9 星又有 ${kfmt(v)} 則評論，一般店很難做到`,-6);
+  else if(R>=4.9&&v>=300)fk("假高分風險",`4.9 星、${kfmt(v)} 則評論，分數偏高`,-4);
   else if(R>=4.8&&v>=3000)fk("假高分風險",`4.8 星又有 ${kfmt(v)} 則評論，偏高`,-4);
   {const h=(r.hist||[]).filter(x=>x.n);if(h.length>=2&&R>=4.8){const a=h[h.length-2],b=h[h.length-1],days=(new Date(b.d)-new Date(a.d))/864e5,inc=b.n-a.n;if(days>=5&&inc/days>=Math.max(3,a.n*.004))fk("評論暴增",`${Math.round(days)} 天新增 ${inc} 則且維持 ${R} 星，疑似活動衝評`,-5)}}
+  if(selfRamen)fk("自助泡麵店","賣的是市售韓國泡麵自己煮，高分多半來自新鮮感和方便，不是料理本身",-16);
   if(isCheapFav(r)){parts.push(["便宜加持",((r.verdict||"").match(CHEAP_RE)||[""])[0]+"：高分有一部分是因為便宜、份量大，不一定是風味特別",-5]);sc-=5}
   const n=Math.round(Math.max(1,Math.min(99,sc*.82+6)));
   {let o=0;for(let i=1;i<parts.length;i++){const v=Math.round(parts[i][2]*.82);parts[i][2]=v;o+=v}parts[0][2]=n-o;}
