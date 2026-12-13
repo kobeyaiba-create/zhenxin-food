@@ -659,7 +659,7 @@ function brandKey(n){
   n=String(n||"").replace(/[|｜].*$/,"").replace(/[(（【\[〔][^)）】\]〕]*[)）】\]〕]/g,"").trim();
   n=n.replace(/[\s\-－–—|｜\/／(（【\[〔「『·・,，:：]+[^\s\-－–—(（]{1,10}店\s*$/,"").trim();
   n=n.replace(/(總店|分店|本店|門市)$/,"").trim();
-  if(/^[一-鿿]/.test(n))n=n.split(CSEP)[0];
+  if(/^[一-鿿]/.test(n)){const t=n.split(CSEP).filter(Boolean);n=t[0]||"";if(n.length<2&&t[1])n+=t[1]}
   return n.replace(/\s+/g,"").toLowerCase();
 }
 let chainSet=null, chainFor=-1;
@@ -669,7 +669,7 @@ function isChain(r){
     const ks=[...c.keys()];items.forEach(x=>{const k=brandKey(x.name);if(k.endsWith("店")&&k.length>=5){for(let p=k.length-2;p>=2;p--){const pre=k.slice(0,p);if(c.has(pre)&&pre!==k){c.set(pre,c.get(pre)+1);x._bk=pre;break}}}});
     chainSet=new Set([...c].filter(([,v])=>v>=2).map(([k])=>k));chainFor=items.length;items.forEach(x=>{delete x._ch});
   }
-  if(r._ch===undefined){const nm=String(r.name||"").toLowerCase();r._ch=chainSet.has(r._bk||brandKey(r.name))||KNOWN_CHAINS.some(b=>nm.includes(b))}
+  if(r._ch===undefined){const nm=String(r.name||"").toLowerCase();r._ch=chainSet.has(r._bk||brandKey(r.name))||KNOWN_CHAINS.some(b=>nm.includes(b))||/連鎖/.test(r.verdict||"")&&!/非連鎖|不是連鎖|有別於連鎖|不同於連鎖|比連鎖|連鎖店兩倍|勝過連鎖|不輸連鎖/.test(r.verdict||"")}
   return r._ch;
 }
 let rq=0,lastRender=0,rT=0;
