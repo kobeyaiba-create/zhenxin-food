@@ -1,4 +1,5 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="build" content="1797155304"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4">
@@ -1225,7 +1226,7 @@ render();
 (async()=>{
   const TPY=/鐵板燒|鉄板焼|鐵板料理|鉄板料理|鉄板料亭|鐵板廚房|鐵板饌|醬燒鐵板|鐵板食堂|teppan/i;
   try{
-    const res=await fetch("data/index.json");const js=await res.json();
+    const res=await fetch("data/index.json",{cache:"no-cache"});const js=await res.json();
     items=js.items.map(r=>{if(r.category!=="鐵板燒"&&(TPY.test(r.name||"")||/鐵板/.test(r.google_category||"")))r.category="鐵板燒";return r});
     items.forEach(applyMine);itemsVer++;itemsLoaded=true;$("#built").textContent=js.built||"";render();
   }catch(e){$("#count").textContent="資料讀取失敗，請重新整理。"}
@@ -1241,4 +1242,8 @@ render();
 })();
 </script>
 
+<script>
+/* 自動更新：網頁有新版本時直接換新，不用等手機快取過期 */
+(async()=>{try{const cur=document.querySelector('meta[name="build"]')?.content;const t=await fetch(location.pathname+"?b="+Date.now(),{cache:"no-store"}).then(r=>r.text());const m=t.match(/<meta name="build" content="([^"]+)"/);if(m&&cur&&m[1]!==cur){const k="bv"+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,1);location.replace(location.pathname+"?v="+m[1]+location.hash)}}}catch(e){}})();
+</script>
 </body></html>
