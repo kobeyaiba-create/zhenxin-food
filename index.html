@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="build" content="1797182581"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="build" content="1797182735"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4">
@@ -668,6 +668,8 @@ function isChain(r){
   if(chainFor!==items.length){
     const c=new Map();items.forEach(x=>{const k=brandKey(x.name);if(k.length>=2&&!/^\d+$/.test(k)&&!GENERIC.has(k))c.set(k,(c.get(k)||0)+1)});
     const ks=[...c.keys()];items.forEach(x=>{const k=brandKey(x.name);if(k.endsWith("店")&&k.length>=5){for(let p=k.length-2;p>=2;p--){const pre=k.slice(0,p);if(c.has(pre)&&pre!==k){c.set(pre,c.get(pre)+1);x._bk=pre;break}}}});
+    const c2=new Map();items.forEach(x=>{const k=brandKey(x.name);if(!x._bk&&k.length>=6&&/[一-鿿]{2}店$/.test(k)&&!/(麵|飯|粥|茶|冰|餅|湯|肉|雞|鴨|魚|菜|食|飲|吃|包|餃|粿|糕|素|鍋|酒|堂)店$/.test(k)){const k2=k.slice(0,-3);if(k2.length>=3){x._k2=k2;c2.set(k2,(c2.get(k2)||0)+1)}}});
+    items.forEach(x=>{if(x._k2&&c2.get(x._k2)>=2)x._bk=x._k2;delete x._k2});c2.forEach((v,k)=>{if(v>=2)c.set(k,(c.get(k)||0)+v)});
     chainSet=new Set([...c].filter(([,v])=>v>=2).map(([k])=>k));chainFor=items.length;items.forEach(x=>{delete x._ch});
   }
   if(r._ch===undefined){const nm=String(r.name||"").toLowerCase();r._ch=chainSet.has(r._bk||brandKey(r.name))||KNOWN_CHAINS.some(b=>nm.includes(b))||/連鎖/.test(r.verdict||"")&&!/非連鎖|不是連鎖|有別於連鎖|不同於連鎖|比連鎖|連鎖店兩倍|勝過連鎖|不輸連鎖/.test(r.verdict||"")}
@@ -688,7 +690,7 @@ function isVeg(r){return VEG_G.test(r.google_category||"")||VEG_G.test(r.cuisine
 const CHEAP_RE=/CP值|cp值|便宜|銅板|俗又大碗|佛心|划算|價格親民|平價|份量大|份量足|大份量|超大份/;
 const isCheapFav=r=>(r.google_rating||0)>=4.4&&CHEAP_RE.test(r.verdict||"");
 const FLAVOR_RE=/螃蟹|蟹膏|龍蝦|海老|蝦湯|甜蝦|鴨清湯|鴨湯|鴨白湯|番茄|煮干|魚介|昆布水|蛤蜊|干貝|帆立|鯛|松露|柚子|藥膳|花膠|墨魚|海膽|竹笙|酒粕|煙燻|燻製|山椒|青花椒|酸湯|椰|南洋|叻沙/g;
-const UNIQ_RE=/獨特|獨家|獨門|特色|招牌|創意|秘製|祕製|自製|手工|手作|限量|老店|傳承|古早|職人|主廚|無菜單|私房|在地|現做|現煮|現包|現炸|自家|老字號|排隊/g;
+const UNIQ_RE=/獨特|獨家|獨門|創意|秘製|祕製|自製|手工|手作|限量|老店|傳承|古早|職人|主廚|無菜單|私房|在地|現做|現煮|現包|現炸|自家|老字號|排隊/g;
 let chainCntFor=-1,chainCnt=null,sigDfFor=-1,sigDf=null;
 const sigKey=s=>String(s||"").replace(/[\s（）()【】・、,，.]/g,"").replace(/^(招牌|特製|經典|人氣)/,"");
 const GEN_DISH=/(牛排|豬排|雞排|丼飯|炒飯|炒麵|燴飯|燉飯|吐司|蛋餅|便當|涼麵|拉麵|沾麵|烏龍麵|義大利麵|漢堡|披薩|咖哩|定食|套餐|火鍋|鍋物|小火鍋|湯麵|乾麵|拌麵|飯糰|捲餅|三明治|沙拉|鍋|飯|麵|湯|餅|捲|堡|串)$/;let sigPre=null;
