@@ -597,6 +597,8 @@ const F={city:"台中市",dist:"",cat:"",cui:"",svc:"",q:"",low:false,visited:fa
 try{const s=JSON.parse(localStorage.getItem("ff")||"null");if(s)Object.assign(F,s,{q:""})}catch(e){}
 try{const lr=JSON.parse(localStorage.getItem("lastRegion")||"null");if(lr&&lr.city){F.city=lr.city;F.dist=lr.dist||""}}catch(e){}
 const saveRegion=()=>{try{localStorage.setItem("lastRegion",JSON.stringify({city:F.city,dist:F.dist}))}catch(e){}};
+const FL=v=>String(v||"").split(",").filter(Boolean);
+const togF=(k,v)=>{const l=FL(F[k]);F[k]=(l.includes(v)?l.filter(x=>x!==v):[...l,v]).join(",")};
 const saveF=()=>{try{localStorage.setItem("ff",JSON.stringify(F))}catch(e){}};
 
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
@@ -608,9 +610,9 @@ function chips(el,opts,key){
   el.innerHTML="";
   opts.forEach(([v,label,n])=>{
     const b=document.createElement("button");b.type="button";b.className="chip";
-    b.setAttribute("aria-pressed",String(F[key]===v));
+    b.setAttribute("aria-pressed",String(v===""?!F[key]:FL(F[key]).includes(v)));
     b.innerHTML=esc(label)+(n!=null?`<span class="n">${n}</span>`:"");
-    b.onclick=()=>{F[key]=F[key]===v&&v!==""?"":v;saveF();render()};
+    b.onclick=()=>{if(v==="")F[key]="";else togF(key,v);saveF();render()};
     el.append(b);
   });
 }
@@ -619,16 +621,16 @@ function renderDish(base){
   const all=uniq([...DISHES,...customDishes]);
   const ck=[itemsVer,F.city,F.dist,all.join(",")].join("|");
   if(dishCache.k!==ck){dishCache={k:ck,m:new Map(all.map(d=>[d,base.reduce((n,r)=>n+(hasDish(r,d)?1:0),0)]))}}
-  const list=all.map(d=>[d,dishCache.m.get(d)||0]).filter(([d,n])=>n>0||customDishes.includes(d)||F.dish===d);
+  const list=all.map(d=>[d,dishCache.m.get(d)||0]).filter(([d,n])=>n>0||customDishes.includes(d)||FL(F.dish).includes(d));
   const mk=(label,pressed,on)=>{const b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("aria-pressed",String(pressed));b.innerHTML=label;b.onclick=on;el.append(b);return b};
   mk("全部",!F.dish,()=>{F.dish="";saveF();render()});
   const ord=d=>{const i=DISHES.indexOf(d);return i<0?-1:i};list.sort((x,y)=>ord(x[0])-ord(y[0]));
   const LIM=12,more=list.length>LIM;
-  const shown=(F.dishMore||!more)?list:list.filter(([d],i)=>i<LIM||d===F.dish);
+  const shown=(F.dishMore||!more)?list:list.filter(([d],i)=>i<LIM||FL(F.dish).includes(d));
   shown.forEach(([d,n])=>{
-    const b=mk(esc(d)+`<span class="n">${n}</span>`,F.dish===d,()=>{F.dish=F.dish===d?"":d;saveF();render()});
+    const b=mk(esc(d)+`<span class="n">${n}</span>`,FL(F.dish).includes(d),()=>{togF("dish",d);saveF();render()});
     if(canWrite&&customDishes.includes(d)){const x=document.createElement("span");x.className="x";x.textContent="×";x.title="移除這個單品";x.setAttribute("role","button");x.setAttribute("aria-label","移除 "+d);
-      x.onclick=e=>{e.stopPropagation();saveDishes(customDishes.filter(c=>c!==d));if(F.dish===d){F.dish="";saveF()}};b.append(x)}
+      x.onclick=e=>{e.stopPropagation();saveDishes(customDishes.filter(c=>c!==d));if(FL(F.dish).includes(d)){togF("dish",d);saveF()}};b.append(x)}
   });
   if(more){const t=mk(F.dishMore?"收合 ▴":`更多 ${list.length-LIM} ▾`,false,()=>{F.dishMore=!F.dishMore;saveF();render()});t.classList.add("add")}
   if(canWrite){
@@ -636,7 +638,7 @@ function renderDish(base){
       const w=document.createElement("span");w.className="dish-add";
       w.innerHTML='<input type="text" maxlength="12" placeholder="例：麻油雞" aria-label="新增單品名稱"><button type="button" class="chip">加入</button>';
       a.replaceWith(w);const inp=w.querySelector("input");inp.focus();
-      const go=()=>{const v=inp.value.trim();if(!v){render();return}if(all.includes(v)){F.dish=v;saveF();render();return}F.dish=v;saveF();saveDishes([...customDishes,v])};
+      const go=()=>{const v=inp.value.trim();if(!v){render();return}if(all.includes(v)){if(!FL(F.dish).includes(v))togF("dish",v);saveF();render();return}if(!FL(F.dish).includes(v))togF("dish",v);saveF();saveDishes([...customDishes,v])};
       w.querySelector("button").onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go();if(e.key==="Escape")render()};
     });a.classList.add("add");
   }
@@ -795,21 +797,24 @@ function render(){lastRender=Date.now();
   $("#cuiList").innerHTML=uniq([...BASE_CUI,...items.map(r=>r.cuisine)]).map(c=>`<option value="${esc(c)}">`).join("");
 
   const q=F.q.trim().toLowerCase();const QV=q?qVariants(q):[];
-  const pass=r=>(F.zone!=="b500"||r.award_500)&&(F.zone!=="viral"||viral(r)?.hot)&&(F.zone!=="mich"||r.michelin)&&(F.zone!=="fresh"||r.fresh)&&(!F.dish||hasDish(r,F.dish))&&(!F.cat||r.category===F.cat)&&(!F.cui||r.cuisine===F.cui)&&(!F.svc||r.service===F.svc)&&(!F.low||r.sponsor_risk==="低")&&(!F.visited||r.visited)&&(!F.noChain||!isChain(r))&&(!F.veg||isVeg(r))&&(!F.meal||meal(r,F.meal))&&(!F.noClosed||!closedWarn(r))&&(!F.today||status(r).today===true)&&(!F.now||status(r).open)
+  const Z=FL(F.zone),DS=FL(F.dish),CU=FL(F.cui),SV=FL(F.svc),ML=FL(F.meal);
+  const zOk=(r,z)=>z==="b500"?r.award_500:z==="viral"?viral(r)?.hot:z==="mich"?r.michelin:z==="fresh"?r.fresh:true;
+  const pass=r=>(!Z.length||Z.some(z=>zOk(r,z)))&&(!DS.length||DS.some(d=>hasDish(r,d)))&&(!F.cat||r.category===F.cat)&&(!CU.length||CU.includes(r.cuisine))&&(!SV.length||SV.includes(r.service))&&(!F.low||r.sponsor_risk==="低")&&(!F.visited||r.visited)&&(!F.noChain||!isChain(r))&&(!F.veg||isVeg(r))&&(!ML.length||ML.some(m=>meal(r,m)))&&(!F.noClosed||!closedWarn(r))&&(!F.today||status(r).today===true)&&(!F.now||status(r).open)
     &&(!q||(t=>QV.some(v=>t.includes(v)))(r._q??=[r.name,r.address,r.mk,r.verdict,...(r.signature||[]),...(r.menu||[]).flatMap(s=>(s.items||[]).map(i=>i.name))].join(" ").toLowerCase()));
   let rows=base.filter(pass),xCity=0;
   if(q&&!rows.length){const o=items.filter(pass);if(o.length){rows=o;xCity=1}}
   const altR=x=>{const a=(x.alt_ratings||[]).find(a=>a.rating!=null);return a?a.rating/10-1:-2};
   const s={rating:(a,b)=>(b.google_rating??altR(b))-(a.google_rating??altR(a))||(b.review_count??0)-(a.review_count??0),
     reviews:(a,b)=>(b.review_count??-1)-(a.review_count??-1),zx:(a,b)=>(zx(b)?.n??-1)-(zx(a)?.n??-1)||(b.review_count??0)-(a.review_count??0),priceLo:(a,b)=>priceLo(a.price)-priceLo(b.price),name:(a,b)=>a.name.localeCompare(b.name,"zh-Hant")}[F.sort];
-  rows.sort(F.zone==="b500"?(a,b)=>(b.award_500?.bowls||0)-(a.award_500?.bowls||0)||s(a,b):F.zone==="viral"?(a,b)=>viral(b).score-viral(a).score:F.zone==="mich"?(a,b)=>(MT[b.michelin?.t]||0)-(MT[a.michelin?.t]||0)||s(a,b):s);
+  const Z1=Z.length===1?Z[0]:"";
+  rows.sort(Z1==="b500"?(a,b)=>(b.award_500?.bowls||0)-(a.award_500?.bowls||0)||s(a,b):Z1==="viral"?(a,b)=>viral(b).score-viral(a).score:Z1==="mich"?(a,b)=>(MT[b.michelin?.t]||0)-(MT[a.michelin?.t]||0)||s(a,b):s);
   $("#count").textContent=xCity?`${F.city==="全部"?"全部縣市":F.city}${F.dist?"・"+F.dist.replace("|"," "):""}找不到「${F.q.trim()}」，改顯示其他縣市：符合 ${rows.length} 家`:`${F.city==="全部"?"全部縣市":F.city}${F.dist?"・"+F.dist.replace("|"," "):""}：符合 ${rows.length} 家（共 ${items.length} 家）`;
   const sig=JSON.stringify(F);
   $("#stMatch").textContent=rows.length.toLocaleString();$("#stAll").textContent=`${F.city==="全部"?"全部縣市":F.city}${F.dist?"・"+F.dist.replace("|"," "):""}・共 ${items.length.toLocaleString()} 家`;
   $("#stOpen").textContent=base.filter(r=>status(r).open).length.toLocaleString();$("#stOpenTxt").textContent=F.now?"✓ 已篩選・點我取消":"點我只看營業中";$("#stOpenBtn").classList.toggle("on",!!F.now);
-  $("#stViral").textContent=base.filter(r=>viral(r)?.hot).length.toLocaleString();$("#stViralTxt").textContent=F.zone==="viral"?"✓ 已篩選・點我取消":"點我看爆紅店";$("#stViralBtn").classList.toggle("on",F.zone==="viral");
-  const fc=[F.zone,F.meal,F.dish,F.cui,F.svc,F.low,F.noChain,F.veg,F.noClosed,F.visited,F.today,F.now].filter(Boolean).length;$("#fCnt").textContent=fc?" "+fc:"";$("#fMore").classList.toggle("on",fc>0);
-  const zb=$("#zoneBanner");zb.hidden=F.zone!=="b500";$("#viralBanner").hidden=F.zone!=="viral";$("#michBanner").hidden=F.zone!=="mich";$("#freshBanner").hidden=F.zone!=="fresh";
+  $("#stViral").textContent=base.filter(r=>viral(r)?.hot).length.toLocaleString();$("#stViralTxt").textContent=Z.includes("viral")?"✓ 已篩選・點我取消":"點我看爆紅店";$("#stViralBtn").classList.toggle("on",Z.includes("viral"));
+  const fc=Z.length+ML.length+DS.length+CU.length+SV.length+[F.low,F.noChain,F.veg,F.noClosed,F.visited,F.today,F.now].filter(Boolean).length;$("#fCnt").textContent=fc?" "+fc:"";$("#fMore").classList.toggle("on",fc>0);
+  const zb=$("#zoneBanner");zb.hidden=!Z.includes("b500");$("#viralBanner").hidden=!Z.includes("viral");$("#michBanner").hidden=!Z.includes("mich");$("#freshBanner").hidden=!Z.includes("fresh");
   if(!zb.hidden){const NOTE={"台中市":"台中共 33 家入選：3 碗 1 家、2 碗 2 家、1 碗 30 家（藍山牛肉麵已歇業，未列出）。","新竹市":"新竹（市＋縣）共 18 家入選，全部為 1 碗；新竹市的「無名麵店」因無法確認是哪一家，暫未列出。","苗栗縣":"苗栗共 15 家入選：2 碗 1 家（北苗二家合）、1 碗 14 家。","新竹縣":"新竹（市＋縣）共 18 家入選，全部為 1 碗；新竹市的「無名麵店」因無法確認是哪一家，暫未列出。"};
     const b5=inCity.filter(r=>r.award_500);$("#zoneStat").textContent=(NOTE[F.city]||"")+`目前${F.city==="全部"?"全部縣市":F.city}列出 ${b5.length} 家。`;}
   const L=$("#list");
@@ -1047,7 +1052,7 @@ $("#list").addEventListener("click",async e=>{
 $("#list").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-open]")){e.preventDefault();openDet(e.target.dataset.open)}});
 $("#moreBtn").onclick=()=>{shown+=60;render()};
 $("#stOpenBtn").onclick=()=>{F.now=!F.now;saveF();render()};
-$("#stViralBtn").onclick=()=>{F.zone=F.zone==="viral"?"":"viral";saveF();render()};
+$("#stViralBtn").onclick=()=>{togF("zone","viral");saveF();render()};
 const fdlg=$("#fdlg");$("#fMore").onclick=()=>fdlg.showModal();$("#fdClose").onclick=()=>fdlg.close();fdlg.addEventListener("click",e=>{if(e.target===fdlg)fdlg.close()});
 $("#fReset").onclick=()=>{Object.assign(F,{zone:"",dish:"",cui:"",svc:"",low:false,noChain:false,veg:false,meal:"",noClosed:false,visited:false,today:false,now:false,cat:""});saveF();render()};
 
@@ -1106,7 +1111,7 @@ const HIDS=WD.map(k=>"h_"+k);
 const ids=[...HIDS,"closed","hoursNote","name","city","district","category","cuisine","service","price","rating","reviews","risk","sig","riskNote","verdict","pros","cons","address","phone","notes","sources","menu","menuNote","menuUpd","my","myNote"];
 function openEd(r){
   editing=r||null;$("#edTitle").textContent=r?"編輯店家":"新增店家";$("#edErr").hidden=true;
-  const v={name:r?.name,city:r?.city||(F.city==="全部"?"台中市":F.city),district:r?.district||(F.city==="全部"?"":F.dist),category:r?.category||F.cat,cuisine:r?.cuisine||F.cui,service:r?.service||F.svc||"單點",price:r?.price,
+  const v={name:r?.name,city:r?.city||(F.city==="全部"?"台中市":F.city),district:r?.district||(F.city==="全部"?"":F.dist),category:r?.category||F.cat,cuisine:r?.cuisine||FL(F.cui)[0]||"",service:r?.service||FL(F.svc)[0]||"單點",price:r?.price,
     rating:r?.google_rating??"",reviews:r?.review_count??"",risk:r?.sponsor_risk||"低",sig:(r?.signature||[]).join("、"),riskNote:r?.sponsor_note,verdict:r?.verdict,
     pros:(r?.pros||[]).join("\n"),cons:(r?.cons||[]).join("\n"),address:r?.address,phone:r?.phone,notes:r?.notes,sources:(r?.sources||[]).map(s=>`${s.title} | ${s.url}`).join("\n"),menu:menuToText(r?.menu),closed:r?.closed_days,hoursNote:r?.hours_note,...Object.fromEntries(WD.map(k=>["h_"+k,r?.hours?.[k]??""])),menuNote:r?.menu_note,menuUpd:r?.menu_updated,my:r?.my_rating??"",myNote:r?.my_note};
   ids.forEach(k=>$("#e_"+k).value=v[k]??"");$("#e_visited").checked=!!r?.visited;
