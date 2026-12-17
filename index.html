@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="build" content="1797503460"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="build" content="1797503797"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4">
@@ -720,8 +720,8 @@ function zx(r){
   if(tr&&!tr.wait&&tr.kind!=="flat"){const d=tr.kind==="good"?6:-12;parts.push(["近期趨勢",tr.kind==="good"?`近期好評多 +${tr.good}`:`近期負評多 +${tr.bad}`,d]);sc+=d}
   {const H=r.hist||[];if(H.length>=2&&(r.google_rating||0)>=4.7){const a=H[0],b=H[H.length-1],days=(Date.parse(b.d)-Date.parse(a.d))/864e5;
     if(days>=14){const w=(b.n-a.n)/days*7;if(w<2){const d=w<1?-10:-5;parts.push(["人氣偏低",`近 ${Math.round(days)} 天評論只增加 ${b.n-a.n} 則（約每週 ${w.toFixed(1)} 則），${r.google_rating} 星多半來自熟客，代表性不足`,d]);sc+=d}}}}
-  const sr=r.sponsor_risk,ds=sr==="高"?-15:sr==="低"&&!ch?3:0;
-  parts.push(["業配風險",(sr||"未知")+(sr==="低"&&ch?"（連鎖不加分）":""),ds]);sc+=ds;
+  const sr=r.sponsor_risk,ds=sr==="高"?-15:0;
+  parts.push(["業配風險",(sr||"未知")+(sr==="低"?"（未逐家查證，不加分）":sr==="中"?"（不加減分）":""),ds]);sc+=ds;
   if(r.michelin||r.award_500){parts.push(["獎項",r.michelin?"米其林":"500碗",6]);sc+=6}
   const txt=[r.verdict,...(r.signature||[]),...(r.pros||[])].join(" ");
   const hit=ch?[]:uniq((txt.match(UNIQ_RE)||[]));let u=Math.min(6,hit.length*2);if(r.fresh==="special")u+=4;
