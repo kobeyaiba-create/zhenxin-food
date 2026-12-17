@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="build" content="1797504190"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="build" content="1797504264"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4">
@@ -756,10 +756,10 @@ function zx(r){
   if(selfRamen)fk("自助泡麵店","賣的是市售韓國泡麵自己煮，高分多半來自新鮮感和方便，不是料理本身",-16);
   const n=Math.round(Math.max(1,Math.min(99,sc*.82+6)));
   {let o=0;for(let i=1;i<parts.length;i++){const v=Math.round(parts[i][2]*.82);parts[i][2]=v;o+=v}parts[0][2]=n-o;}
-  const g=n>=70?"必吃":n>=60?"很推":n>=50?"不錯":"普通";
+  const g=n>=75?"必吃":n>=60?"很推":n>=50?"不錯":"普通";
   return r._zx={n,g,polar,parts};
 }
-const ZXC=n=>n>=70?"z1":n>=60?"z2":n>=50?"z3":"z4";
+const ZXC=n=>n>=75?"z1":n>=60?"z2":n>=50?"z3":"z4";
 function zxHtml(r){const z=zx(r);if(!z)return "";
   return `<div class="zx"><div class="zxh"><span class="zxn ${ZXC(z.n)}">${z.n}</span><div><b>真心指數・${z.g}</b><small>評分可信度、星等分布、近期趨勢、特色感、CP值、連鎖與業配風險</small></div></div>
   <ul>${z.parts.map(([k,t,d])=>`<li><span>${esc(k)}</span><span>${esc(t)}</span><b class="${d>0?"p":d<0?"m":""}">${k==="評分可信度"?d:d===0?"註":(d>0?"+":"")+d}</b></li>`).join("")}</ul>
