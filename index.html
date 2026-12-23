@@ -1,36 +1,37 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="build" content="1798016883"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="build" content="1798017785"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4">
 <link rel="manifest" href="manifest.webmanifest?v=4">
-<meta name="theme-color" content="#f3f7f5">
+<meta name="theme-color" content="#ff6a4d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="真心食記簿">
 <title>真心食記簿</title>
 <meta name="description" content="不看業配、只看真心評論的美食與手搖飲清單">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600&family=Noto+Sans+TC:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
-/* 真心食記簿 v3：青瓷白底、墨綠字、單一重點色；真心指數是每張卡的主角 */
+/* 真心食記簿 v3：v4 繽紛版：每種料理一個顏色，真心指數是主角 */
 :root{
-  --bg:#f3f7f5;--surface:#fff;--ink:#17302a;--muted:#5f746d;--line:#dfe8e4;
-  --accent:#1d6b59;--accent-ink:#fff;--accent-soft:#e2efea;--mark:#c8492f;--mark-soft:#fbe9e4;
-  --ok:#1d6b59;--ok-soft:#e2efea;--warn:#8a5a10;--warn-soft:#f8efdc;--bad:#b5402b;--bad-soft:#fbe9e4;
-  --shadow:0 12px 32px -18px rgba(23,48,42,.28);--r:14px;--hk:var(--muted);
-  --display:"Noto Serif TC","Songti TC",serif;
+  --bg:#fff6ec;--surface:#fff;--ink:#33201a;--muted:#7d645a;--line:#f5e1d1;
+  --accent:#e8432f;--accent-ink:#fff;--accent-soft:#ffe6dd;--mark:#e8432f;--mark-soft:#ffe6dd;
+  --ok:#0b7d5c;--ok-soft:#d6f6e9;--warn:#935800;--warn-soft:#ffefc4;--bad:#c92f43;--bad-soft:#ffe1e5;
+  --sun:#ffd43f;--mint:#4fdcb7;--pink:#ff7aa8;--sky:#5cc3ff;--grape:#8b6cff;
+  --shadow:0 14px 30px -16px rgba(214,84,42,.45);--r:22px;--hk:var(--muted);
+  --display:"Huninn","Noto Sans TC","PingFang TC",sans-serif;
   --body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0f1816;--surface:#172320;--ink:#e4eeea;--muted:#9bb0a9;--line:#273733;
-  --accent:#7cc7b1;--accent-ink:#0d1f1a;--accent-soft:#1f3630;--mark:#f0917a;--mark-soft:#3a221c;
-  --ok:#7cc7b1;--ok-soft:#1f3630;--warn:#e3bd78;--warn-soft:#352b19;--bad:#f0917a;--bad-soft:#3a221c;
+  --bg:#1d1412;--surface:#2a1e1a;--ink:#fdeee6;--muted:#cbb0a4;--line:#443029;
+  --accent:#ff8a70;--accent-ink:#2a0f08;--accent-soft:#4a2a21;--mark:#ff8a70;--mark-soft:#4a2a21;
+  --ok:#6fe3bd;--ok-soft:#173a2e;--warn:#ffcf70;--warn-soft:#40300f;--bad:#ff95a1;--bad-soft:#4a1f27;
   --shadow:none;color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f1816;--surface:#172320;--ink:#e4eeea;--muted:#9bb0a9;--line:#273733;
-  --accent:#7cc7b1;--accent-ink:#0d1f1a;--accent-soft:#1f3630;--mark:#f0917a;--mark-soft:#3a221c;
-  --ok:#7cc7b1;--ok-soft:#1f3630;--warn:#e3bd78;--warn-soft:#352b19;--bad:#f0917a;--bad-soft:#3a221c;
+  --bg:#1d1412;--surface:#2a1e1a;--ink:#fdeee6;--muted:#cbb0a4;--line:#443029;
+  --accent:#ff8a70;--accent-ink:#2a0f08;--accent-soft:#4a2a21;--mark:#ff8a70;--mark-soft:#4a2a21;
+  --ok:#6fe3bd;--ok-soft:#173a2e;--warn:#ffcf70;--warn-soft:#40300f;--bad:#ff95a1;--bad-soft:#4a1f27;
   --shadow:none;color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -244,24 +245,145 @@ body.drink .food,body.drink .fab{display:none!important}
   .dk-b{padding:0 14px 16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== v4 繽紛版 ===== */
+i{font-style:normal}em{font-style:normal}
+h1,.fd-h h2,.zone h2,.dk-h,.det-in h2.c-name,.empty h2{font-weight:400;letter-spacing:.02em}
+.wrap{padding-top:16px}
+.hero{position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(115deg,#ff5a3c,#ff6f91 55%,#ffb347);color:#fff;padding:26px 30px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.hero h1{font-size:clamp(34px,6vw,52px);text-shadow:0 3px 0 rgba(150,30,10,.28)}
+.hero .sub{color:#fff;font-size:15px}
+.hero-e{display:flex;font-size:clamp(40px,6vw,62px);line-height:1}
+.hero-e span{margin-left:-6px;filter:drop-shadow(0 6px 6px rgba(120,30,10,.28))}
+.hero-e span:nth-child(odd){transform:translateY(8px) rotate(-8deg)}.hero-e span:nth-child(even){transform:translateY(-6px) rotate(9deg)}
+.views{gap:10px;margin:14px 0}
+.views button{flex:1;border:2px solid var(--line);background:var(--surface);border-radius:18px;padding:12px;font:400 19px/1.2 var(--display);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px}
+.views button i{font-size:24px}
+.views button[aria-pressed="true"]{font-weight:400;border-color:transparent;background:var(--sun);color:#3a2300}
+#drinkBtn[aria-pressed="true"]{background:var(--mint);color:#05382a}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.st{margin:0;border-radius:18px;padding:12px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:0;text-align:left;font-size:13.5px;font-weight:700}
+.st span:first-child{color:inherit}
+.st b,button.st b{font:400 28px/1.25 var(--display);color:inherit;text-decoration:none}
+.st .s{display:block;font-size:11.5px;font-weight:400}
+.s-a,.st.s-a{background:#ffe08a;color:#4d3200}
+button.st.s-b,button.st.s-b.on{background:#9cecd3;color:#05382a}
+button.st.s-c,button.st.s-c.on{background:#ffb3cb;color:#5e0f2b}
+button.st.on,button.st.s-b.on b,button.st.s-c.on b{color:inherit}
+button.st.on{box-shadow:inset 0 0 0 3px var(--ink)}
+button.st:hover{filter:saturate(1.15)}
+.cbar{padding:14px 0 10px;border-bottom:0;background:var(--bg)}
+.cb-row select,.search,.cb-row .btn{border-width:2px;border-radius:16px}
+.btn{border-radius:14px;border-width:2px}
+.fbtn{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.fbtn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+#fCat{gap:8px;padding-top:4px;padding-bottom:4px}
+#fCat .chip{width:76px;padding:0;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;color:var(--ink);font-size:13px}
+#fCat .chip i{width:56px;height:56px;border-radius:20px;display:grid;place-items:center;font-size:29px;background:linear-gradient(140deg,var(--c1),var(--c2));transition:transform .15s}
+#fCat .chip:hover i{transform:translateY(-3px) rotate(-4deg)}
+#fCat .chip .n{margin:0;font-size:11.5px;color:var(--muted);opacity:1}
+#fCat .chip[aria-pressed="true"]{background:none;color:var(--ink)}
+#fCat .chip[aria-pressed="true"] i{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--c2)}
+#fCat .chip[aria-pressed="true"] em{font-weight:700}
+#fMeal .chip,.scroller .chip{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 13px}
+#fMeal .chip[aria-pressed="true"],.scroller .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+#fMeal .chip .n,.scroller .chip .n{opacity:.8}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;gap:0;padding:0;border:0;overflow:hidden;box-shadow:0 2px 0 var(--line),0 10px 24px -18px rgba(180,70,30,.5);transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.pic{position:relative;height:104px;flex:none;background:radial-gradient(circle at 82% 120%,rgba(255,255,255,.38) 0 34%,transparent 35%),linear-gradient(125deg,var(--c1),var(--c2))}
+.pic .emo{position:absolute;right:20px;bottom:4px;font-size:66px;line-height:1;filter:drop-shadow(0 6px 6px rgba(60,20,0,.28))}
+.pic .cat{position:absolute;left:92px;top:14px;background:rgba(255,255,255,.94);color:#33201a;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 11px}
+.pic .sc{position:absolute;left:14px;top:14px;width:68px;height:76px;border-radius:20px;background:#fff;color:#33201a;display:grid;place-content:center;box-shadow:0 5px 12px -5px rgba(60,20,0,.45)}
+.pic .sc b{font:400 34px/1 var(--display)}
+.pic .sc small{margin-top:4px;font-size:12px;font-weight:700;color:#6b5349}
+.pic .sc.z1{background:#e02f1f;color:#fff}.pic .sc.z1 b,.pic .sc.z1 small{color:#fff}
+.pic .sc.z2{background:#ffd43f}.pic .sc.z2 b,.pic .sc.z2 small{color:#4d2c00}
+.pic .sc.z3 b{color:#33201a}.pic .sc.z4 b{color:#8b776e}
+.cb{padding:14px 18px 14px;gap:7px;flex:1}
+.c-name{font:400 20px/1.35 var(--display)}
+.where{font-size:13.5px;gap:3px 10px;align-items:center}
+.where .g{font-weight:700}.where .g i{color:#f59b00}.where .g small{font-weight:400;color:var(--muted)}
+.open{font-weight:700}
+.bd{border-radius:999px;font-weight:700;padding:3px 10px;background:#e8e2ff;color:#46309c}
+.bd.hot,.bd.viral{background:#ffe0d6;color:#a82c14}.bd.fresh,.bd.up,.bd.gem{background:#d6f6e9;color:#085c44}
+.bd.late{background:#dde8ff;color:#27428f}.bd.ayce{background:#ffe3f0;color:#94235a}.bd.aw{background:#ffe08a;color:#5c3c00}
+.bd.closed,.bd.down{background:#ffe1e5;color:#a51d32}
+.verdict{line-height:1.6}
+.dishes{display:flex;gap:6px;overflow:hidden;white-space:nowrap}
+.dishes span{background:var(--bg);color:var(--ink);border-radius:8px;padding:2px 9px;font-size:13px;flex:none;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.cf{border-top:2px dotted var(--line);padding-top:10px}
+.cf a{font-weight:700}
+.zone{border:0;background:var(--warn-soft);border-radius:20px;padding:16px 20px}
+dialog{border-radius:26px}
+.det-top{margin:0 -24px;padding:14px 24px;background:linear-gradient(120deg,var(--c1),var(--c2));color:#fff;font-size:15px;font-weight:700}
+.det-top>span{background:rgba(255,255,255,.94);color:#33201a;border-radius:999px;padding:4px 14px}
+.det-top .btn{background:#fff;color:#33201a;border-color:#fff}
+.det-in h2.c-name{font-size:28px}
+.score b{font-weight:400;font-size:30px;color:#d97f00}
+.zxn{font-weight:400;width:76px;height:76px;border-radius:24px;display:grid;place-items:center;font-size:40px;background:var(--surface);color:var(--ink)}
+.zxn.z1{background:#e02f1f;color:#fff}.zxn.z2{background:#ffd43f;color:#4d2c00}
+.pc>div{border-radius:16px;padding:12px 14px}.pc .p{background:var(--ok-soft)}.pc .c{background:var(--bad-soft)}
+.pc h4{font-size:14px}
+.stars button.on{color:#ffae1a}
+.fab .fb{width:54px;height:54px;background:var(--accent);color:var(--accent-ink);border:0}
+/* 飲料：每種茶一個顏色 */
+#drinks{--t1:#c5e86c;--t2:#5fae3c}
+#drinks[data-k="b"]{--t1:#ffa16b;--t2:#c8402b}#drinks[data-k="g"]{--t1:#9fecb0;--t2:#22a56c}#drinks[data-k="p"]{--t1:#ffcf8a;--t2:#c07a3a}
+#drinks.wrap{padding-top:0}
+.dk-tabs{border:0;gap:8px;display:grid;grid-template-columns:repeat(4,1fr)}
+.dk-tabs .chip{display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:18px;padding:10px 4px;font-size:15px;font-weight:700;color:#33201a;opacity:1}
+.dk-tabs .chip i{font-size:30px;line-height:1.2}
+.dk-tabs .tk-o{background:#e3f3b5}.dk-tabs .tk-b{background:#ffd0bd}.dk-tabs .tk-g{background:#c9f3d3}.dk-tabs .tk-p{background:#ffe2b8}
+.dk-tabs .chip[aria-pressed="true"]{color:#33201a;box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--t2)}
+.dk-in{max-width:none}
+.dk-list{background:none;border:0;border-radius:0;display:grid;gap:10px;overflow:visible}
+.dk{border:0;background:var(--surface);border-radius:20px;overflow:hidden;box-shadow:0 2px 0 var(--line)}
+.dk.top{background:linear-gradient(100deg,color-mix(in srgb,var(--t1) 55%,var(--surface)),var(--surface) 70%)}
+.dk summary{grid-template-columns:44px 1fr auto}
+.dk summary:hover{background:none}
+.dk .rk{font:400 24px/1 var(--display)}.dk.top .rk{font-size:36px}
+.dk .bn{font:400 20px/1.35 var(--display)}
+.dk .pt,.dk.top .pt{font:400 32px/1 var(--display);color:var(--ink)}
+.dk-b{padding-left:78px}
+.dk-b li{border-top:2px dotted var(--line)}
+@media (max-width:640px){
+  .wrap{padding-top:12px}
+  .hero{padding:20px 20px;border-radius:24px}
+  .hero-e{font-size:40px}.hero-e span:nth-child(n+3){display:none}
+  .hero h1{font-size:35px}
+  .views{margin:12px 0}.views button{font-size:17px;padding:10px 6px}
+  .stats{gap:8px}.st{padding:10px 12px;font-size:12.5px}.st b,button.st b{font-size:23px}.st .s{display:none}
+  .grid{gap:14px}
+  .pic{height:96px}.pic .sc{height:70px;top:13px}
+  .det-top{margin:0 -18px;padding:12px 18px}
+  .dk summary{grid-template-columns:38px 1fr auto}
+  .dk-b{padding:0 16px 16px}
+  .dk-tabs .chip{font-size:13px}
+}
+#fCat{padding-top:8px}
+.stamp.低{background:var(--ok-soft);color:var(--ok)}
+.dk-tabs{overflow:visible;position:static}
+@media (max-width:640px){.cb-row{gap:6px}.cb-row select{font-size:13.5px;padding:9px 18px 9px 9px;background-position:right 6px center}.cb-row .btn{padding:9px 10px;font-size:13.5px}}
 </style>
 
 <div class="wrap">
-  <header class="hd">
-    <div><h1>真心食記簿</h1><p class="sub">不看業配，只看真心評論</p></div>
-    <nav class="views" aria-label="切換專區"><button type="button" id="foodBtn" aria-pressed="true">找餐廳</button><button type="button" id="drinkBtn" aria-pressed="false">真飲料好喝</button></nav>
+  <header class="hero">
+    <div class="hero-t"><h1>真心食記簿</h1><p class="sub">不看業配，只看真心評論 😋</p></div>
+    <div class="hero-e" aria-hidden="true"><span>🍜</span><span>🧋</span><span>🍣</span><span>🥟</span></div>
     <button id="addBtn" type="button" hidden>新增</button>
   </header>
+  <nav class="views" aria-label="切換專區"><button type="button" id="foodBtn" aria-pressed="true"><i>🍽️</i>找餐廳</button><button type="button" id="drinkBtn" aria-pressed="false"><i>🧋</i>真飲料好喝</button></nav>
   <div class="stats food">
-    <span class="st"><span>符合</span><b id="stMatch">—</b><span class="s" id="stAll"></span></span>
-    <button type="button" class="st" id="stOpenBtn"><span>營業中</span><b id="stOpen">—</b><span class="s" id="stOpenTxt"></span></button>
-    <button type="button" class="st" id="stViralBtn"><span>短線爆紅</span><b id="stViral">—</b><span class="s" id="stViralTxt"></span></button>
+    <div class="st s-a"><span>🏪 符合店家</span><b id="stMatch">—</b><span class="s" id="stAll"></span></div>
+    <button type="button" class="st s-b" id="stOpenBtn"><span>🟢 營業中</span><b id="stOpen">—</b><span class="s" id="stOpenTxt"></span></button>
+    <button type="button" class="st s-c" id="stViralBtn"><span>🚀 短線爆紅</span><b id="stViral">—</b><span class="s" id="stViralTxt"></span></button>
   </div>
   <section class="cbar food" aria-label="篩選">
     <div class="cb-row">
       <select id="fCity" aria-label="縣市"></select>
       <select id="fDist" aria-label="行政區"></select>
-      <input id="fQ" class="search" type="search" placeholder="搜尋店名、菜色、地址" aria-label="搜尋">
+      <input id="fQ" class="search" type="search" placeholder="🔍 想吃什麼？搜尋店名、菜色、地址" aria-label="搜尋">
       <select id="fSort" aria-label="排序">
         <option value="zx">真心指數</option>
         <option value="rating">Google 評分</option>
@@ -269,18 +391,18 @@ body.drink .food,body.drink .fab{display:none!important}
         <option value="priceLo">價格低到高</option>
         <option value="name">店名</option>
       </select>
-      <button type="button" class="btn fbtn" id="fMore">篩選<span id="fCnt"></span></button>
+      <button type="button" class="btn fbtn" id="fMore">🎛️ 篩選<span id="fCnt"></span></button>
     </div>
     <div class="catstrip" id="fCat"></div>
     <div class="catstrip meal" id="fMeal"></div>
   </section>
   <dialog id="fdlg"><div class="fd-in">
     <div class="fd-h"><h2>篩選</h2><button type="button" class="btn" id="fdClose">完成</button></div>
-    <div class="fd-s"><span class="k">專區</span><div class="scroller" id="fZone"></div></div>
-    <div class="fd-s"><span class="k">指名單品</span><div class="scroller" id="fDish"></div></div>
-    <div class="fd-s"><span class="k">料理風格</span><div class="scroller" id="fCui"></div></div>
-    <div class="fd-s"><span class="k">方式</span><div class="scroller" id="fSvc"></div></div>
-    <div class="fd-s"><span class="k">條件</span><div class="opts">
+    <div class="fd-s"><span class="k">🏆 專區</span><div class="scroller" id="fZone"></div></div>
+    <div class="fd-s"><span class="k">⭐ 指名單品</span><div class="scroller" id="fDish"></div></div>
+    <div class="fd-s"><span class="k">🌏 料理風格</span><div class="scroller" id="fCui"></div></div>
+    <div class="fd-s"><span class="k">🍽️ 方式</span><div class="scroller" id="fSvc"></div></div>
+    <div class="fd-s"><span class="k">✅ 條件</span><div class="opts">
       <label class="toggle"><input type="checkbox" id="fLow"> 業配風險低</label>
       <label class="toggle"><input type="checkbox" id="fNoChain"> 排除連鎖</label>
       <label class="toggle"><input type="checkbox" id="fVeg"> 素食</label>
@@ -295,21 +417,21 @@ body.drink .food,body.drink .fab{display:none!important}
   <div id="importBar" hidden style="margin:8px 0;padding:8px 12px;border-radius:8px;background:var(--accent-soft,#fff3d6);color:var(--ink,#222);font-size:14px"></div>
   <div class="meta food"><span id="count">正在讀取店家資料…</span><span>評分、價格為整理時的網路資料，出發前請再確認</span></div>
   <div class="zone freshz food" id="freshBanner" hidden>
-    <h2>新開特色店</h2>
+    <h2>🆕 新開特色店</h2>
     <p>評論還不多、但值得注意的小店：是評論或店家介紹提到新開不久的店；是評論 100～499 則、評分 4.8 以上的特色小店。評論少的店變動大，建議出發前再看一下近期評論。</p>
   </div>
   <div class="zone michz food" id="michBanner" hidden>
-    <h2>米其林指南 2026</h2>
+    <h2>⭐ 米其林指南 2026</h2>
     <p>《臺灣米其林指南 2026》台中、新竹的星級、必比登推介與入選餐廳（2026 年 7 月公布）。依「星級 → 必比登 → 入選」排序，為米其林綠星（永續美食）。</p>
     <p class="hint">名單依公開新聞報導整理，少數店家因同名或尚未收錄，可能未列出；以米其林官方網站為準。</p>
   </div>
   <div class="zone viralz food" id="viralBanner" hidden>
-    <h2>短線爆紅店</h2>
+    <h2>🚀 短線爆紅店</h2>
     <p>比較每家店最近一次與約 30 天前（資料不足 30 天時用最早一筆）的 Google 評論數，挑出評論數暴增的店：每週新增 25 則以上且成長 4% 以上，或成長 12% 以上（至少新增 15 則）。依「成長幅度 × 增加速度」排序。</p>
     <p class="hint">評論暴增可能是新開幕、上媒體、網紅推薦，也可能是「打卡送／留評送」活動，記得搭配業配風險和評論內容一起看。</p>
   </div>
   <div class="zone food" id="zoneBanner" hidden>
-    <h2>500碗 2026</h2>
+    <h2>🏆 500碗 2026</h2>
     <p>由 500輯 邀集 50 位評審選出的台灣小吃指南，分 1 到 3 碗三個等級，3 碗最高。<span id="zoneStat"></span>依碗數排序。</p>
     <p class="hint">名單來源：<a href="https://500times.udn.com/wtimes/story/123497/9547367" target="_blank" rel="noopener">500輯｜2026 第四屆完整得獎名單</a>（2026-06-26 公布）</p>
   </div>
@@ -435,9 +557,9 @@ const noEmo=t=>String(t).replace(/[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B50\uFE0F]
 function chips(el,opts,key){
   el.innerHTML="";
   opts.forEach(([v,label,n])=>{
-    const b=document.createElement("button");b.type="button";b.className="chip";
+    const b=document.createElement("button");b.type="button";b.className="chip";if(key==="cat")b.style.cssText=v?catVar(v):"--c1:#ff8a4c;--c2:#ff4f7b";
     b.setAttribute("aria-pressed",String(v===""?!F[key]:FL(F[key]).includes(v)));
-    b.innerHTML=esc(noEmo(label))+(n!=null?`<span class="n">${Number(n).toLocaleString()}</span>`:"");
+    b.innerHTML=(key==="cat"?(m=>m?`<i>${m[1]}</i><em>${esc(m[2])}</em>`:esc(label))(String(label).match(/^(\S+)\s(.+)$/)):esc(label))+(n!=null?`<span class="n">${Number(n).toLocaleString()}</span>`:"");
     b.onclick=()=>{if(v==="")F[key]="";else togF(key,v);saveF();render()};
     el.append(b);
   });
@@ -593,7 +715,7 @@ let MINE={};try{MINE=JSON.parse(localStorage.getItem("mine")||"{}")||{}}catch(e)
 const saveMine=()=>{try{localStorage.setItem("mine",JSON.stringify(MINE))}catch(e){}};
 function applyMine(r){const m=MINE[r._id];if(!m)return;if(m.v!=null)r.visited=!!m.v;if(m.s!=null)r.my_rating=m.s||"";if(m.t!=null)r.my_note=m.t}
 function mineHtml(r){if(canWrite)return "";const m=MINE[r._id]||{};
-  return `<div class="mybox"><div class="myh">我的口味筆記<small>只存在這支手機</small></div>
+  return `<div class="mybox"><div class="myh">🍽️ 我的口味筆記<small>只存在這支手機</small></div>
   <div class="myrow"><button type="button" class="btn${r.visited?" on":""}" data-mv="${esc(r._id)}">${r.visited?"✓ 吃過了":"標記吃過"}</button>
   <span class="stars" role="group" aria-label="我的評分">${[1,2,3,4,5].map(i=>`<button type="button" data-ms="${esc(r._id)}|${i}" aria-label="${i} 分" class="${(m.s||0)>=i?"on":""}">★</button>`).join("")}</span></div>
   <textarea data-mt="${esc(r._id)}" rows="2" placeholder="例如：湯頭偏鹹、下次點小辣…">${esc(m.t||"")}</textarea></div>`}
@@ -695,7 +817,7 @@ function hoursBlock(r){
   const rows=WD.map(k=>{const v=r.hours?.[k];const closed=v&&/公休|休息/.test(v);
     return `<span class="d${k===tk?" today":""}">${DN[k]}${k===tk?"（今）":""}</span><span class="t${closed?" closed":""}${k===tk?" today":""}">${v==null?"未知":esc(String(v).replace(/,\s*/g,"、"))}</span>`}).join("");
   const src=(r.hours_sources||[]).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a></li>`).join("");
-  return `<details><summary>營業時間<span class="mbadge">公休：${esc(r.closed_days||"未知")}${r.hours_confidence?"・可信度"+esc(r.hours_confidence):""}</span></summary>
+  return `<details><summary>🕐 營業時間<span class="mbadge">公休：${esc(r.closed_days||"未知")}${r.hours_confidence?"・可信度"+esc(r.hours_confidence):""}</span></summary>
     <div class="hrs">${rows}</div>
     <div class="kv">${r.hours_note?`<div class="mnote">${esc(r.hours_note)}</div>`:""}${r.hours_updated?`<div><span>資料時間　</span>${esc(r.hours_updated)}</div>`:""}</div>
     ${src?`<div class="src kv"><span>來源</span><ul>${src}</ul></div>`:""}</details>`;
@@ -710,7 +832,7 @@ function menuBlock(r){
     const own=(r.photos||[]).find(p=>p.dish===i.name);
     return `<div class="mi${hit?" hit":""}"><span class="nm">${own?`<img class="th" src="${blob(own.id)}" alt="${esc(i.name)}" data-view="${esc(r._id)}|${esc(own.id)}" loading="lazy">`:""}<a href="${imgQ(r,i.name)}" target="_blank" rel="noopener" title="看網路照片">${esc(i.name)}</a></span><span class="pr${i.price==null?" na":""}">${i.price==null||i.price===""?"—":"$"+(isNaN(Number(i.price))?esc(String(i.price).replace(/^\$/,"")):Number(i.price).toLocaleString())}</span>${i.note?`<span class="nt">${esc(i.note)}</span>`:""}</div>`}).join("")}</div>`).join("");
   const src=(r.menu_sources||[]).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a></li>`).join("");
-  return `<details${hitAny?" open":""}><summary>菜單 ${n} 項<span class="mbadge">${esc(r.menu_completeness||"")}${r.menu_updated?"・"+esc(r.menu_updated):""}</span></summary>
+  return `<details${hitAny?" open":""}><summary>📖 菜單 ${n} 項<span class="mbadge">${esc(r.menu_completeness||"")}${r.menu_updated?"・"+esc(r.menu_updated):""}</span></summary>
     <div class="menu">${r.menu_note?`<div class="mnote">${esc(r.menu_note)}</div>`:""}<div class="hint">點品名可看網路上的照片（另開 Google 圖片）</div>${secs}${src?`<div class="src kv"><span>菜單來源</span><ul>${src}</ul></div>`:""}</div></details>`;
 }
 function menuToText(m){return (m||[]).map(s=>"## "+s.section+"\n"+(s.items||[]).map(i=>[i.name,i.price??"",i.note||""].join(" | ").replace(/( \| )+$/,"")).join("\n")).join("\n")}
@@ -733,8 +855,8 @@ function tagsHtml(r){return `<div class="tags">${r.cuisine?`<span class="tag">${
 function bowlHtml(r){return r.award_500?`<div class="bowl" title="${esc(r.award_500.note||"")}"><span class="bw">${"◉".repeat(r.award_500.bowls||1)}</span>500碗 ${esc(r.award_500.year||2026)}・${r.award_500.bowls||1} 碗</div>`:""}
 function footHtml(r,full){const tel=r.phone?String(r.phone).replace(/[^\d+]/g,""):"";return `<div class="c-foot">
     ${tel?`<a class="btn tel" href="tel:${esc(tel)}" aria-label="撥打 ${esc(r.phone)}">${full?esc(r.phone):"撥打"}</a>`:""}
-    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name+" "+(r.address||(r.city+r.district)))}" target="_blank" rel="noopener">地圖</a>
-    <a class="btn" href="${imgQ(r)}" target="_blank" rel="noopener">網路照片</a>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name+" "+(r.address||(r.city+r.district)))}" target="_blank" rel="noopener">🗺️ 地圖</a>
+    <a class="btn" href="${imgQ(r)}" target="_blank" rel="noopener">📷 網路照片</a>
     ${full&&assets?`<button class="btn" type="button" data-ph="${esc(r._id)}">加照片</button>`:""}
     ${full&&canWrite?`<button class="btn" type="button" data-visit="${esc(r._id)}">${r.visited?"取消吃過":"標記吃過"}</button><button class="btn" type="button" data-edit="${esc(r._id)}">編輯</button>`:""}
   </div>`}
@@ -808,32 +930,35 @@ function coverHtml(r,big){
     <span class="catp">${e} ${esc(r.category)}</span>${rate}
     ${r.award_500?`<span class="b500">🏆 500碗・${r.award_500.bowls||1}碗</span>`:""}${r.michelin?`<span class="bmich${r.award_500?" low":""}">${MLABEL[r.michelin.t]||"米其林"}${r.michelin.green?" 🌿":""}</span>`:""}</div>`;
 }
-const FLAG=new Set(["closed","down","fresh","up","viral","gem","late","ayce","done"]);
+const CATC={"拉麵": ["#ffa23f", "#ff6a3d"], "日式料理": ["#ff93ab", "#f2557f"], "排餐": ["#ef7a6b", "#b93a4c"], "鐵板燒": ["#ffc04d", "#f08a24"], "燒烤": ["#ff7d45", "#dc3b2a"], "火鍋": ["#ff6b6b", "#cf2050"], "韓式": ["#8f83ff", "#4f74f5"], "炒飯": ["#ffd84a", "#ffab2e"], "中式": ["#41d1c0", "#169a9c"], "海鮮": ["#5cc3ff", "#2a7de1"], "台式小吃": ["#9bdc5c", "#3fae5a"], "西式": ["#c98bff", "#8a4fff"], "早午餐": ["#ffd07a", "#ff9466"], "異國料理": ["#ff8ad0", "#b14aed"]};
+function catVar(c){const [a,b]=CATC[c]||["#ffb25c","#ff7a59"];return `--c1:${a};--c2:${b}`}
+const FLAG=new Set(["closed","down","fresh","up","viral","gem","late","ayce","hot","done"]);
 function card(r){
   const st=status(r),z=zx(r),cw=closedWarn(r);
   const aw=[];if(r.michelin)aw.push(MLABEL[r.michelin.t]||"米其林");if(r.award_500)aw.push(`500碗・${r.award_500.bowls||1}碗`);
   const fl=badges(r).filter(([c])=>FLAG.has(c.split(" ")[0])).slice(0,aw.length?1:2);
   const rcN=(viral(r)?.n)??r.review_count,city=F.city==="全部"||r.city!==F.city?r.city.replace(/[市縣]$/,""):"";
-  return `<article class="card${cw?" isclosed":""}" data-open="${esc(r._id)}" tabindex="0" aria-label="${esc(r.name)}，看詳細">
-  <div class="sc ${z?ZXC(z.n):"z4"}"><b>${z?z.n:"—"}</b><small>${z?z.g:"未評分"}</small></div>
+  return `<article class="card${cw?" isclosed":""}" style="${catVar(r.category)}" data-open="${esc(r._id)}" tabindex="0" aria-label="${esc(r.name)}，看詳細">
+  <div class="pic"><span class="cat">${esc(r.category)}</span><span class="emo" aria-hidden="true">${EMO[r.category]||"🍴"}</span>
+    <div class="sc ${z?ZXC(z.n):"z4"}"><b>${z?z.n:"—"}</b><small>${z?z.g:"未評分"}</small></div></div>
   <div class="cb">
     <h3 class="c-name">${esc(r.name)}</h3>
-    <div class="where">${r.google_rating!=null?`<span class="g">★ ${Number(r.google_rating).toFixed(1)}（${rcN!=null?kfmt(rcN):"?"}）</span>`:""}<span>${esc(city)}${esc(r.district)}・${esc(r.category)}</span><span class="open ${st.cls}">${noEmo(st.txt)}</span></div>
-    ${aw.length||fl.length?`<div class="bdg">${aw.map(t=>`<span class="bd aw">${noEmo(t)}</span>`).join("")}${fl.map(([c,t])=>`<span class="bd ${c}">${noEmo(t)}</span>`).join("")}</div>`:""}
+    <div class="where">${r.google_rating!=null?`<span class="g"><i>★</i> ${Number(r.google_rating).toFixed(1)}<small>（${rcN!=null?kfmt(rcN):"?"}）</small></span>`:""}<span>📍 ${esc(city)}${esc(r.district)}</span><span class="open ${st.cls}">${st.txt}</span></div>
+    ${aw.length||fl.length?`<div class="bdg">${aw.map(t=>`<span class="bd aw">🏆 ${noEmo(t)}</span>`).join("")}${fl.map(([c,t])=>`<span class="bd ${c}">${t}</span>`).join("")}</div>`:""}
     ${r.verdict?`<p class="verdict">${esc(r.verdict)}</p>`:""}
-    ${(r.signature||[]).length?`<div class="dishes">招牌　${esc(r.signature.slice(0,3).join("、"))}</div>`:""}
-    ${(r.my_rating||r.my_note)?`<div class="mine">${r.my_rating?`我的評分 ${esc(r.my_rating)}／5　`:""}${esc(r.my_note||"")}</div>`:""}
-    <div class="cf"><span>業配風險 ${esc(r.sponsor_risk||"?")}${r.price&&priceLo(r.price)<1e9?`・${esc(r.price)}`:""}</span><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name+" "+(r.address||(r.city+r.district)))}" target="_blank" rel="noopener">看地圖</a></div>
+    ${(r.signature||[]).length?`<div class="dishes">${r.signature.slice(0,3).map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}
+    ${(r.my_rating||r.my_note)?`<div class="mine">📝 ${r.my_rating?`我的評分 ${esc(r.my_rating)}／5　`:""}${esc(r.my_note||"")}</div>`:""}
+    <div class="cf"><span>業配風險 ${esc(r.sponsor_risk||"?")}${r.price&&priceLo(r.price)<1e9?`・${esc(r.price)}`:""}</span><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r.name+" "+(r.address||(r.city+r.district)))}" target="_blank" rel="noopener">🗺️ 地圖</a></div>
   </div></article>`;
 }
 function detail(r){
   const alt=(r.alt_ratings||[]).filter(a=>a.rating!=null);
   const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join("");
   const ph=r.photos||[];
-  return `<div class="det-top"><span>${esc(r.city)}${esc(r.district)}・${esc(r.category)}</span><button type="button" class="btn" id="detClose">關閉</button></div>
+  return `<div class="det-top" style="${catVar(r.category)}"><span>${EMO[r.category]||"🍴"} ${esc(r.city)}${esc(r.district)}・${esc(r.category)}</span><button type="button" class="btn" id="detClose">關閉</button></div>
   ${ph.length?`<div class="strip">${ph.map(p=>`<button type="button" data-view="${esc(r._id)}|${esc(p.id)}" aria-label="放大照片${p.dish?"："+esc(p.dish):""}"><img src="${blob(p.id)}" alt="${esc(p.dish||r.name)}" loading="lazy"></button>`).join("")}</div>`:""}
   <div class="c-head"><h2 class="c-name">${esc(r.name)}</h2><div class="score">${ratingHtml(r)}</div></div>
-  ${(b=>b.length?`<div class="bdg">${b.map(([c,t])=>`<span class="bd ${c}">${noEmo(t)}</span>`).join("")}</div>`:"")([...(r.michelin?[["aw",MLABEL[r.michelin.t]||"米其林"]]:[]),...badges(r).filter(([c])=>!/^(zx|cheap|real)/.test(c))])}
+  ${(b=>b.length?`<div class="bdg">${b.map(([c,t])=>`<span class="bd ${c}">${t}</span>`).join("")}</div>`:"")([...(r.michelin?[["aw",MLABEL[r.michelin.t]||"米其林"]]:[]),...badges(r).filter(([c])=>!/^(zx|cheap|real)/.test(c))])}
   ${bowlHtml(r)}${tagsHtml(r)}
   ${r.closed_days?`<div class="closedline"><span>公休　</span>${esc(r.closed_days)}</div>`:""}
   ${closedWarn(r)?`<div class="cwarn">這家店${closedWarn(r)==="暫停營業"?"可能暫停營業中":"可能已經歇業"}（依店名、評論或營業時間判斷），出發前請先打電話確認。</div>`:""}
@@ -844,7 +969,7 @@ function detail(r){
   ${r.price?`<div class="price">${esc(r.price)}</div>`:""}
   ${(r.signature||[]).length?`<div class="sig"><span>招牌　</span>${esc(r.signature.join("、"))}</div>`:""}
   ${mineHtml(r)}${(canWrite&&(r.my_rating||r.my_note))?`<div class="mine">${r.my_rating?`我的評分 ${esc(r.my_rating)}／5　`:""}${esc(r.my_note||"")}</div>`:""}
-  <div class="pc"><div class="p"><h4>優點</h4><ul>${li(r.pros)}</ul></div><div class="c"><h4>缺點</h4><ul>${li(r.cons)}</ul></div></div>
+  <div class="pc"><div class="p"><h4>👍 優點</h4><ul>${li(r.pros)}</ul></div><div class="c"><h4>👎 缺點</h4><ul>${li(r.cons)}</ul></div></div>
   <div class="kv">${alt.length?`<div><span>其他平台評分　</span>${alt.map(a=>`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.platform)} ${Number(a.rating).toFixed(1)}${a.count!=null?"（"+a.count+" 則）":""}</a>`).join("、")}</div>`:""}${r.sponsor_note?`<div><span>業配判斷　</span>${esc(r.sponsor_note)}</div>`:""}${r.address?`<div><span>地址　</span>${esc(r.address)}</div>`:""}${r.notes?`<div><span>備註　</span>${esc(r.notes)}</div>`:""}</div>
   ${(r.sources||[]).length?`<div class="src kv"><span>來源</span><ul>${r.sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a></li>`).join("")}</ul></div>`:""}
   ${hoursBlock(r)}
@@ -882,7 +1007,7 @@ $("#list").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.t
 /* 真飲料好喝 */
 (function(){let D=null,T="o";const cnt=x=>x.e.reduce((n,[s,w])=>n+w,0)+(x.q[0]-x.q[1])*.2;const el=$("#drinks");
   const row=(x,i)=>{const nm=D.names[T],q=x.q[0]+x.q[1];
-    return `<li class="dk${i>=0&&i<3?" top":""}"><details><summary><span class="rk">${i>=0?i+1:"–"}</span><span><span class="bn">${esc(x.b)}</span><br><span class="it">${esc(x.i)}</span></span><span>${i>=0?`<span class="pt">${x.s}</span><span class="cf2">證據${x.c==="高"?"充足":"普通"}</span>`:`<span class="cf2">${x.e.some(e=>e[1]>0)?"有人推薦":"評價偏負面"}</span>`}</span></summary>
+    return `<li class="dk${i>=0&&i<3?" top":""}"><details><summary><span class="rk">${i>=0?(["🥇","🥈","🥉"][i]||i+1):"🥤"}</span><span><span class="bn">${esc(x.b)}</span><br><span class="it">${esc(x.i)}</span></span><span>${i>=0?`<span class="pt">${x.s}</span><span class="cf2">證據${x.c==="高"?"充足":"普通"}</span>`:`<span class="cf2">${x.e.some(e=>e[1]>0)?"有人推薦":"評價偏負面"}</span>`}</span></summary>
     <div class="dk-b">${i>=0?`<div>茶本身 ${x.t}／70　＋　門市評分 ${x.gs}／30</div>`:""}
     ${x.g?`<div class="hint">Google ${x.g.n} 家門市平均 ${x.g.r.toFixed(2)} 星、共 ${x.g.v.toLocaleString()} 則${x.g.x?`；另有 ${x.g.x} 家因送贈品換評或可疑評論，不列入計算`:""}</div>`:`<div class="hint">門市資料不足，門市評分以低標計算</div>`}
     ${q?`<div class="hint">門市評論原文提到${esc(nm)}：好評 ${x.q[0]} 句、負評 ${x.q[1]} 句</div>`:""}
@@ -890,7 +1015,7 @@ $("#list").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.t
     ${x.f?`<div class="cwarn">食安紀錄：${esc(x.f[0])}。<a href="${esc(x.f[1])}" target="_blank" rel="noopener">新聞來源</a>（只提醒，不扣分）</div>`:""}
     <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.b)}" target="_blank" rel="noopener">找附近的${esc(x.b)}</a></div></details></li>`};
   function draw(){const L=D.rank[T];let a=L.filter(x=>x.c!=="低");if(a.length<3)a=[];const b=L.filter(x=>!a.includes(x)).sort((x,y)=>cnt(y)-cnt(x));
-    el.innerHTML=`<div class="dk-tabs" role="group" aria-label="茶種">${Object.entries(D.names).map(([k,n])=>`<button type="button" class="chip" data-t="${k}" aria-pressed="${k===T}">${esc(n)}</button>`).join("")}</div>
+    el.dataset.k=T;el.innerHTML=`<div class="dk-tabs" role="group" aria-label="茶種">${Object.entries(D.names).map(([k,n])=>`<button type="button" class="chip tk-${k}" data-t="${k}" aria-pressed="${k===T}"><i>${({o:"🍃",b:"🫖",g:"🍵",p:"🧋"})[k]}</i>${esc(n)}</button>`).join("")}</div>
     <p class="dk-in">只看大家對「這杯茶」的評價：實喝對比、票選和討論串佔 70 分，各門市 Google 評分佔 30 分。網路聲量榜和業配文不採計。點品牌可以看每一條依據。</p>
     ${a.length?`<ol class="dk-list">${a.map(row).join("")}</ol>`:""}
     ${b.length?`<h2 class="dk-h">${a.length?"候選名單":esc(D.names[T])+"的證據還不夠排名"}</h2><p class="hint">指名評論太少，先不給名次和分數，等資料補齊再排。</p><ol class="dk-list">${b.map(x=>row(x,-1)).join("")}</ol>`:""}
