@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="build" content="1798018125"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="build" content="1798018264"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4">
@@ -11,7 +11,17 @@
 <title>真心食記簿</title>
 <meta name="description" content="不看業配、只看真心評論的美食與手搖飲清單">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
+<script>
+const META=/*META*/{"built":"2026-12-10","total":30325,"c":{"新竹市":{"s":"hc","h":"8477e6fb","t":"2e6cf9d5","n":1050,"k":{"中式":114,"日式料理":110,"火鍋":107,"台式小吃":333,"異國料理":52,"海鮮":31,"西式":84,"燒烤":60,"排餐":35,"拉麵":29,"炒飯":5,"鐵板燒":18,"韓式":17,"早午餐":55}},"新竹縣":{"s":"hcc","h":"0bae530d","t":"2246167e","n":1060,"k":{"台式小吃":338,"西式":88,"中式":155,"海鮮":19,"燒烤":57,"火鍋":138,"異國料理":37,"拉麵":20,"日式料理":89,"排餐":43,"鐵板燒":18,"韓式":13,"炒飯":6,"早午餐":39}},"苗栗縣":{"s":"ml","h":"7495fe9b","t":"62e1f4c3","n":778,"k":{"台式小吃":288,"中式":153,"火鍋":81,"排餐":26,"日式料理":48,"拉麵":10,"韓式":8,"西式":47,"海鮮":29,"燒烤":19,"異國料理":25,"鐵板燒":7,"炒飯":4,"早午餐":33}},"台中市":{"s":"tc","h":"24cc3812","t":"4290c561","n":12100,"k":{"拉麵":349,"排餐":311,"火鍋":1039,"韓式":175,"燒烤":400,"炒飯":109,"中式":1139,"台式小吃":4923,"海鮮":257,"西式":585,"早午餐":1225,"異國料理":393,"日式料理":969,"鐵板燒":226}},"台北市":{"s":"tpe","h":"87778f3e","t":"59d9f374","n":7350,"k":{"日式料理":783,"中式":650,"火鍋":698,"異國料理":348,"排餐":172,"西式":861,"台式小吃":2325,"燒烤":321,"鐵板燒":116,"早午餐":526,"拉麵":229,"海鮮":143,"韓式":165,"炒飯":13}},"新北市":{"s":"ntpc","h":"363a3412","t":"3237839e","n":5474,"k":{"火鍋":741,"日式料理":462,"中式":339,"排餐":215,"台式小吃":1739,"燒烤":256,"西式":505,"鐵板燒":92,"拉麵":170,"海鮮":213,"韓式":96,"異國料理":186,"早午餐":443,"炒飯":17}},"桃園市":{"s":"ty","h":"31faa17f","t":"fda51be0","n":2513,"k":{"火鍋":391,"燒烤":125,"排餐":102,"中式":230,"台式小吃":697,"西式":193,"鐵板燒":61,"日式料理":195,"異國料理":119,"拉麵":95,"海鮮":98,"韓式":63,"早午餐":136,"炒飯":8}}},"cats":["中式","日式料理","火鍋","台式小吃","異國料理","海鮮","西式","燒烤","排餐","拉麵","炒飯","鐵板燒","韓式","早午餐"],"at":"adb4abe9"}/*END*/;
+const PRE={};function getJ(k,u){return PRE[k]??=fetch(u).then(r=>{if(!r.ok)throw r.status;return r.json()}).catch(e=>{delete PRE[k];throw e})}
+const topOf=c=>c==="全部"?getJ("t"+c,"data/c/all.top.json?v="+META.at):getJ("t"+c,`data/c/${META.c[c].s}.top.json?v=${META.c[c].t}`);
+const cityOf=c=>getJ("c"+c,`data/c/${META.c[c].s}.json?v=${META.c[c].h}`);
+/* 一開網頁就先抓上次看的縣市 */
+try{let c="台中市";try{c=JSON.parse(localStorage.getItem("ff")||"{}").city||c;c=(JSON.parse(localStorage.getItem("lastRegion")||"null")||{}).city||c}catch(e){}
+if(c!=="全部"&&!META.c[c])c="台中市";topOf(c).catch(()=>{});if(c!=="全部")cityOf(c).catch(()=>{})}catch(e){}
+</script>
 <style>
 /* 真心食記簿 v3：v4 繽紛版：每種料理一個顏色，真心指數是主角 */
 :root{
@@ -629,18 +639,10 @@ function brandKey(n){
   if(/^[一-鿿]/.test(n)){const t=n.split(CSEP).filter(Boolean);n=t[0]||"";if(n.length<2&&t[1])n+=t[1]}
   return n.replace(/\s+/g,"").toLowerCase();
 }
-let chainSet=null, chainFor=-1;
-function isChain(r){
-  if(chainFor!==items.length){
-    const c=new Map();items.forEach(x=>{const k=brandKey(x.name);if(k.length>=2&&!/^\d+$/.test(k)&&!GENERIC.has(k))c.set(k,(c.get(k)||0)+1)});
-    const ks=[...c.keys()];items.forEach(x=>{const k=brandKey(x.name);if(k.endsWith("店")&&k.length>=5){for(let p=k.length-2;p>=2;p--){const pre=k.slice(0,p);if(c.has(pre)&&pre!==k){c.set(pre,c.get(pre)+1);x._bk=pre;break}}}});
-    const c2=new Map();items.forEach(x=>{const k=brandKey(x.name);if(!x._bk&&k.length>=6&&/[一-鿿]{2}店$/.test(k)&&!/(麵|飯|粥|茶|冰|餅|湯|肉|雞|鴨|魚|菜|食|飲|吃|包|餃|粿|糕|素|鍋|酒|堂)店$/.test(k)){const k2=k.slice(0,-3);if(k2.length>=3){x._k2=k2;c2.set(k2,(c2.get(k2)||0)+1)}}});
-    items.forEach(x=>{if(x._k2&&c2.get(x._k2)>=2)x._bk=x._k2;delete x._k2});c2.forEach((v,k)=>{if(v>=2)c.set(k,(c.get(k)||0)+v)});
-    chainSet=new Set([...c].filter(([,v])=>v>=2).map(([k])=>k));chainFor=items.length;items.forEach(x=>{delete x._ch});
-  }
-  if(r._ch===undefined){const nm=String(r.name||"").toLowerCase();r._ch=chainSet.has(r._bk||brandKey(r.name))||KNOWN_CHAINS.some(b=>nm.includes(b))||/連鎖/.test(r.verdict||"")&&!/非連鎖|不是連鎖|有別於連鎖|不同於連鎖|比連鎖|連鎖店兩倍|勝過連鎖|不輸連鎖/.test(r.verdict||"")}
-  return r._ch;
-}
+/* 連鎖家數 cn、獨門菜 rs 需要全站資料，由 split.js 事先算好 */
+function isChain(r){return !!r.cn}
+function chainN(r){return r.cn||2}
+function rareSig(r){return r.rs||[]}
 let rq=0,lastRender=0,rT=0;
 function renderSoon(minGap){
   if(rq||rT)return;
@@ -657,13 +659,6 @@ const CHEAP_RE=/CP值|cp值|便宜|銅板|俗又大碗|佛心|划算|價格親�
 const isCheapFav=r=>(r.google_rating||0)>=4.4&&CHEAP_RE.test(r.verdict||"");
 const FLAVOR_RE=/螃蟹|蟹膏|龍蝦|海老|蝦湯|甜蝦|鴨清湯|鴨湯|鴨白湯|番茄|煮干|魚介|昆布水|蛤蜊|干貝|帆立|鯛|松露|柚子|藥膳|花膠|墨魚|海膽|竹笙|酒粕|煙燻|燻製|山椒|青花椒|酸湯|椰|南洋|叻沙/g;
 const UNIQ_RE=/獨特|獨家|獨門|創意|秘製|祕製|自製|手工|手作|限量|老店|傳承|古早|職人|主廚|無菜單|私房|在地|現做|現煮|現包|現炸|自家|老字號|排隊/g;
-let chainCntFor=-1,chainCnt=null,sigDfFor=-1,sigDf=null;
-const sigKey=s=>String(s||"").replace(/[\s（）()【】・、,，.]/g,"").replace(/^(招牌|特製|經典|人氣)/,"");
-const GEN_DISH=/(牛排|豬排|雞排|丼飯|炒飯|炒麵|燴飯|燉飯|吐司|蛋餅|便當|涼麵|拉麵|沾麵|烏龍麵|義大利麵|漢堡|披薩|咖哩|定食|套餐|火鍋|鍋物|小火鍋|湯麵|乾麵|拌麵|飯糰|捲餅|三明治|沙拉|鍋|飯|麵|湯|餅|捲|堡|串)$/;let sigPre=null;
-function rareSig(r){if(sigDfFor!==items.length){sigDf=new Map();sigPre=new Map();items.forEach(x=>uniq((x.signature||[]).map(sigKey)).forEach(k=>{if(k.length>=3)sigDf.set(k,(sigDf.get(k)||0)+1);for(let L=2;L<=4&&L<k.length;L++){const q=k.slice(0,L);sigPre.set(q,(sigPre.get(q)||0)+1)}}));sigDfFor=items.length}
-  const gift=String(r.verdict||"")+" "+(r.pros||[]).join(" ");return uniq((r.signature||[]).map(sigKey)).filter(k=>!new RegExp("(送|贈|招待|附贈|免費)[^，。、]{0,4}"+k.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).test(gift)&&k.length>=4&&(sigDf.get(k)||0)<=2&&!/^(拉麵|叉燒|唐揚雞|炒飯|滷肉飯|牛肉麵|咖哩飯|義大利麵)$/.test(k)&&(()=>{const m=k.replace(GEN_DISH,"");if(m===k)return true;if(m.length<2||/^(野菜|蔬菜|玉米|奶油|泡菜|咖哩|叉燒|豬排|雞排|味噌|醬油|豚骨|海帶芽|鮮蝦|牛肉|豬肉|雞肉|海鮮|麻辣|蒜泥|麻婆|番茄|起司|青醬|白醬|紅醬|炸雞|唐揚|照燒|蔥爆|宮保|三杯|椒麻|黑胡椒|沙茶|蛋|肉絲|排骨|鍋燒|酸辣|乾拌|紅燒|清燉|滷肉|鮭魚|鮪魚|燒肉|豬肉片|牛肉片|綜合|招牌)$/.test(m))return false;return (sigPre.get(m.slice(0,4))||0)<=4})()).slice(0,3)}
-function chainN(r){if(chainCntFor!==items.length){chainCnt=new Map();items.forEach(x=>{if(!isChain(x))return;const k=x._bk||brandKey(x.name);chainCnt.set(k,(chainCnt.get(k)||0)+1)});chainCntFor=items.length}
-  const nm=String(r.name||"").toLowerCase();if(KNOWN_CHAINS.some(b=>nm.includes(b)))return 99;return chainCnt.get(r._bk||brandKey(r.name))||2}
 /* 真心指數：評分×評論數（貝氏修正）＋星等分布＋近期趨勢＋CP值(±10)＋業配風險 */
 const SLOPE=80,CURVE=1.9,RISK=1.5;
 function zx(r){
@@ -738,8 +733,28 @@ function mineHtml(r){if(canWrite)return "";const m=MINE[r._id]||{};
   <div class="myrow"><button type="button" class="btn${r.visited?" on":""}" data-mv="${esc(r._id)}">${r.visited?"✓ 吃過了":"標記吃過"}</button>
   <span class="stars" role="group" aria-label="我的評分">${[1,2,3,4,5].map(i=>`<button type="button" data-ms="${esc(r._id)}|${i}" aria-label="${i} 分" class="${(m.s||0)>=i?"on":""}">★</button>`).join("")}</span></div>
   <textarea data-mt="${esc(r._id)}" rows="2" placeholder="例如：湯頭偏鹹、下次點小辣…">${esc(m.t||"")}</textarea></div>`}
+let PV=[];const LD=new Set(),TPV={};
+const findR=id=>items.find(x=>x._id===id)||PV.find(x=>x._id===id);
+async function loadCities(cs){const L=cs.filter(c=>META.c[c]&&!LD.has(c)&&!LD.has("~"+c));if(!L.length)return;L.forEach(c=>LD.add("~"+c));
+  try{const g=await Promise.all(L.map(cityOf));g.forEach((a,i)=>{const c=L[i];a.forEach(r=>{r.city=c;applyMine(r)});items=items.concat(a);LD.add(c);delete PRE["c"+c]});itemsVer++;itemsLoaded=true}
+  catch(e){$("#count").textContent="資料讀取失敗，請檢查網路後重新整理。";return}finally{L.forEach(c=>LD.delete("~"+c))}
+  document.body.classList.remove("part");render()}
+/* 縣市資料還沒到：先畫前 60 名 */
+function preview(){const C=F.city,m=META.c[C],n=m?m.n:META.total;document.body.classList.add("part");
+  sel($("#fCity"),[["全部","全部縣市"],...Object.keys(META.c).map(c=>[c,c])],C);sel($("#fDist"),[["","全部區域"],...(F.dist?[[F.dist,F.dist.replace("|"," ")]]:[])],F.dist);$("#fSort").value=F.sort;
+  const k=c=>m?m.k[c]||0:Object.values(META.c).reduce((a,x)=>a+(x.k[c]||0),0);
+  chips($("#fCat"),[["","🍴 全部",n],...uniq([...BASE_CATS,...META.cats]).map(c=>[c,(EMO[c]||"🍴")+" "+(c==="拉麵"?"日式拉麵":c),k(c)])],"cat");
+  chips($("#fMeal"),[["","🕐 全時段"],...MEALS],"meal");
+  $("#stMatch").textContent=n.toLocaleString();$("#stOpen").textContent=$("#stViral").textContent="…";$("#stAll").textContent=(m?C:"全部縣市")+"・共 "+META.total.toLocaleString()+" 家";$("#built").textContent=META.built;$("#moreBtn").hidden=true;
+  const plain=F.sort==="zx"&&!["dist","cat","cui","svc","q","low","visited","noChain","veg","today","noClosed","now","zone","meal","dish"].some(x=>F[x]);
+  $("#count").textContent=`${m?C:"全部縣市"}：${plain?"先顯示前 60 名，":""}其餘載入中…`;
+  if(!plain){$("#list").innerHTML='<div class="empty"><h2>載入中…</h2></div>';return}
+  const t=TPV[C];if(t){PV=t;$("#list").innerHTML=t.map(card).join("")}
+  else{$("#list").innerHTML="";topOf(C).then(a=>{a.forEach(applyMine);TPV[C]=a;if(F.city===C&&document.body.classList.contains("part"))preview()}).catch(()=>{})}}
 function render(){lastRender=Date.now();
-  const NS=["基隆市","台北市","新北市","桃園市","新竹縣","新竹市","苗栗縣","台中市","彰化縣","南投縣","雲林縣","嘉義縣","嘉義市","台南市","高雄市","屏東縣","宜蘭縣","花蓮縣","台東縣"],nsi=c=>{const i=NS.indexOf(c);return i<0?99:i};const cities=uniq(["台中市",...items.map(r=>r.city)]).sort((a,b)=>nsi(a)-nsi(b));
+  if(F.city!=="全部"&&!META.c[F.city])F.city="台中市";
+  {const need=F.city==="全部"?Object.keys(META.c):[F.city];if(need.some(c=>!LD.has(c))){preview();loadCities(need);return}document.body.classList.remove("part")}
+  const NS=["基隆市","台北市","新北市","桃園市","新竹縣","新竹市","苗栗縣","台中市","彰化縣","南投縣","雲林縣","嘉義縣","嘉義市","台南市","高雄市","屏東縣","宜蘭縣","花蓮縣","台東縣"],nsi=c=>{const i=NS.indexOf(c);return i<0?99:i};const cities=uniq([...Object.keys(META.c),...items.map(r=>r.city)]).sort((a,b)=>nsi(a)-nsi(b));
   if(!items.length){$("#count").textContent="載入中…";return}
   const ALL=F.city==="全部";
   if(!ALL&&!cities.includes(F.city))F.city="台中市";
@@ -751,7 +766,7 @@ function render(){lastRender=Date.now();
   sel($("#fDist"),[["","全部區域"],...dists.map(d=>[d,d.replace("|"," ")])],F.dist);
   const base=inCity.filter(r=>!F.dist||dk(r)===F.dist);
   const cnt=(arr,k,v)=>arr.filter(r=>r[k]===v).length;
-  const cats=uniq([...BASE_CATS,...items.map(r=>r.category)]);
+  const cats=uniq([...BASE_CATS,...META.cats,...items.map(r=>r.category)]);
   renderDish(base);
   chips($("#fZone"),[["","全部"],["viral","🚀 短線爆紅",base.filter(r=>viral(r)?.hot).length],["fresh","🆕 新開特色店",base.filter(r=>r.fresh).length],["mich","⭐ 米其林 2026",base.filter(r=>r.michelin).length],["b500","500碗 2026",base.filter(r=>r.award_500).length]],"zone");
   chips($("#fMeal"),[["","🕐 全時段"],...MEALS.map(([k,l])=>[k,l,base.filter(r=>meal(r,k)).length])],"meal");
@@ -769,16 +784,16 @@ function render(){lastRender=Date.now();
   const zOk=(r,z)=>z==="b500"?r.award_500:z==="viral"?viral(r)?.hot:z==="mich"?r.michelin:z==="fresh"?r.fresh:true;
   const pass=r=>(!Z.length||Z.some(z=>zOk(r,z)))&&(!DS.length||DS.some(d=>hasDish(r,d)))&&(!F.cat||r.category===F.cat)&&(!CU.length||CU.includes(r.cuisine))&&(!SV.length||SV.includes(r.service))&&(!F.low||r.sponsor_risk==="低")&&(!F.visited||r.visited)&&(!F.noChain||!isChain(r))&&(!F.veg||isVeg(r))&&(!ML.length||ML.some(m=>meal(r,m)))&&(!F.noClosed||!closedWarn(r))&&(!F.today||status(r).today===true)&&(!F.now||status(r).open)
     &&(!q||(t=>QV.some(v=>t.includes(v)))(r._q??=[r.name,r.address,r.mk,r.verdict,...(r.signature||[]),...(r.menu||[]).flatMap(s=>(s.items||[]).map(i=>i.name))].join(" ").toLowerCase()));
-  let rows=base.filter(pass),xCity=0;
-  if(q&&!rows.length){const o=items.filter(pass);if(o.length){rows=o;xCity=1}}
+  let rows=base.filter(pass),xCity=0,xWait=0;
+  if(q&&!rows.length){const o=items.filter(pass);if(o.length){rows=o;xCity=1}const rest=Object.keys(META.c).filter(c=>!LD.has(c));if(rest.length){loadCities(rest);xWait=1}}
   const altR=x=>{const a=(x.alt_ratings||[]).find(a=>a.rating!=null);return a?a.rating/10-1:-2};
   const s={rating:(a,b)=>(b.google_rating??altR(b))-(a.google_rating??altR(a))||(b.review_count??0)-(a.review_count??0),
     reviews:(a,b)=>(b.review_count??-1)-(a.review_count??-1),zx:(a,b)=>(zx(b)?.n??-1)-(zx(a)?.n??-1)||(b.review_count??0)-(a.review_count??0),priceLo:(a,b)=>priceLo(a.price)-priceLo(b.price),name:(a,b)=>a.name.localeCompare(b.name,"zh-Hant")}[F.sort];
   const Z1=Z.length===1?Z[0]:"";
   rows.sort(Z1==="b500"?(a,b)=>(b.award_500?.bowls||0)-(a.award_500?.bowls||0)||s(a,b):Z1==="viral"?(a,b)=>viral(b).score-viral(a).score:Z1==="mich"?(a,b)=>(MT[b.michelin?.t]||0)-(MT[a.michelin?.t]||0)||s(a,b):s);
-  $("#count").textContent=xCity?`${F.city==="全部"?"全部縣市":F.city}${F.dist?"・"+F.dist.replace("|"," "):""}找不到「${F.q.trim()}」，改顯示其他縣市：符合 ${rows.length} 家`:`${F.city==="全部"?"全部縣市":F.city}${F.dist?"・"+F.dist.replace("|"," "):""}：符合 ${rows.length} 家（共 ${items.length} 家）`;
+  $("#count").textContent=xCity?`${F.city==="全部"?"全部縣市":F.city}${F.dist?"・"+F.dist.replace("|"," "):""}找不到「${F.q.trim()}」，改顯示其他縣市：符合 ${rows.length} 家`:`${F.city==="全部"?"全部縣市":F.city}${F.dist?"・"+F.dist.replace("|"," "):""}：符合 ${rows.length} 家（共 ${META.total.toLocaleString()} 家）${xWait?"，正在找其他縣市…":""}`;
   const sig=JSON.stringify(F);
-  $("#stMatch").textContent=rows.length.toLocaleString();$("#stAll").textContent=`${F.city==="全部"?"全部縣市":F.city}${F.dist?"・"+F.dist.replace("|"," "):""}・共 ${items.length.toLocaleString()} 家`;
+  $("#stMatch").textContent=rows.length.toLocaleString();$("#stAll").textContent=`${F.city==="全部"?"全部縣市":F.city}${F.dist?"・"+F.dist.replace("|"," "):""}・共 ${META.total.toLocaleString()} 家`;
   $("#stOpen").textContent=base.filter(r=>status(r).open).length.toLocaleString();$("#stOpenTxt").textContent=F.now?"✓ 已篩選・點我取消":"點我只看營業中";$("#stOpenBtn").classList.toggle("on",!!F.now);
   $("#stViral").textContent=base.filter(r=>viral(r)?.hot).length.toLocaleString();$("#stViralTxt").textContent=Z.includes("viral")?"✓ 已篩選・點我取消":"點我看爆紅店";$("#stViralBtn").classList.toggle("on",Z.includes("viral"));
   const fc=Z.length+ML.length+DS.length+CU.length+SV.length+[F.low,F.noChain,F.veg,F.noClosed,F.visited,F.today,F.now].filter(Boolean).length;$("#fCnt").textContent=fc?" "+fc:"";$("#fMore").classList.toggle("on",fc>0);
@@ -791,7 +806,7 @@ function render(){lastRender=Date.now();
   if(sig!==lastSig){shown=60;lastSig=sig}
   L.innerHTML=rows.slice(0,shown).map(card).join("");
   const mb=$("#moreBtn");mb.hidden=rows.length<=shown;mb.textContent=`再顯示 ${Math.min(60,rows.length-shown)} 家（還有 ${rows.length-shown} 家）`;
-  if(detId&&det.open){const r=items.find(x=>x._id===detId);if(r){const op=[...det.querySelectorAll("details")].map(d=>d.open);$("#detBody").innerHTML=detail(r);$("#detClose").onclick=()=>det.close();det.querySelectorAll("details").forEach((d,i)=>{if(op[i])d.open=true})}}
+  if(detId&&det.open){const r=findR(detId);if(r){const op=[...det.querySelectorAll("details")].map(d=>d.open);$("#detBody").innerHTML=detail(r);$("#detClose").onclick=()=>det.close();det.querySelectorAll("details").forEach((d,i)=>{if(op[i])d.open=true})}}
 }
 
 const DK=["sun","mon","tue","wed","thu","fri","sat"], WD=["mon","tue","wed","thu","fri","sat","sun"];
@@ -1001,22 +1016,22 @@ function detail(r){
 const det=$("#det");let detId=null;
 const detCache={};
 async function loadDet(r){if(r._dl)return;const f=r.f;if(!detCache[f])detCache[f]=fetch("data/d/"+f+".json").then(x=>x.json()).catch(()=>({}));const all=await detCache[f];Object.assign(r,all[r._id]||{});r._dl=true;delete r._dt}
-async function openDet(id){const r=items.find(x=>x._id===id);if(!r)return;detId=id;
+async function openDet(id){const r=findR(id);if(!r)return;detId=id;
   if(!r._dl){$("#detBody").innerHTML='<p style="padding:20px">讀取中…</p>';if(!det.open)det.showModal();await loadDet(r);if(detId!==id)return}
   $("#detBody").innerHTML=detail(r);$("#detClose").onclick=()=>det.close();if(!det.open)det.showModal()}
 det.addEventListener("close",()=>{detId=null});
-det.addEventListener("input",e=>{const t=e.target.closest("[data-mt]");if(!t)return;const id=t.dataset.mt,m=MINE[id]||(MINE[id]={});m.t=t.value;const r=items.find(x=>x._id===id);if(r)r.my_note=t.value;saveMine()});
+det.addEventListener("input",e=>{const t=e.target.closest("[data-mt]");if(!t)return;const id=t.dataset.mt,m=MINE[id]||(MINE[id]={});m.t=t.value;const r=findR(id);if(r)r.my_note=t.value;saveMine()});
 det.addEventListener("click",e=>{if(e.target===det){det.close();return}handleAct(e)});
 
 async function handleAct(e){
   const v=e.target.closest("[data-visit]"),ed=e.target.closest("[data-edit]");
-  if(v){const r=items.find(x=>x._id===v.dataset.visit);if(!r)return;v.disabled=true;
+  if(v){const r=findR(v.dataset.visit);if(!r)return;v.disabled=true;
     try{await db.collection("restaurants").doc(r._id).update({visited:!r.visited});}catch(err){toast("更新失敗："+(err.code||""))}}
-  if(ed)openEd(items.find(x=>x._id===ed.dataset.edit));
-  const pb=e.target.closest("[data-ph]");if(pb)openPh(items.find(x=>x._id===pb.dataset.ph));
+  if(ed)openEd(findR(ed.dataset.edit));
+  const pb=e.target.closest("[data-ph]");if(pb)openPh(findR(pb.dataset.ph));
   const vw=e.target.closest("[data-view]");if(vw){e.preventDefault();const[rid,pid]=vw.dataset.view.split("|");openLb(rid,pid)}
   const mv=e.target.closest("[data-mv]"),ms=e.target.closest("[data-ms]");
-  if(mv||ms){const id=(mv?mv.dataset.mv:ms.dataset.ms.split("|")[0]),r=items.find(x=>x._id===id);if(r){const m=MINE[id]||(MINE[id]={});
+  if(mv||ms){const id=(mv?mv.dataset.mv:ms.dataset.ms.split("|")[0]),r=findR(id);if(r){const m=MINE[id]||(MINE[id]={});
     if(mv)m.v=!r.visited;else{const n=+ms.dataset.ms.split("|")[1];m.s=m.s===n?0:n;if(m.s)m.v=true}
     applyMine(r);r._bdK=null;saveMine();if(detId===id){const sy=$("#detBody").scrollTop;$("#detBody").innerHTML=detail(r);$("#detClose").onclick=()=>det.close();$("#detBody").scrollTop=sy}render()}}
   return !!(v||ed||pb||vw||mv||ms);
@@ -1070,15 +1085,15 @@ $("#phForm").onsubmit=async e=>{
     for(const [n,f] of files.entries()){btn.textContent=`上傳中 ${n+1}/${files.length}`;
       const b=await shrink(f);const res=await assets.upload(b,{type:b.type&&/^image\/(jpeg|png|gif|webp)$/.test(b.type)?b.type:"image/jpeg"});
       added.push({id:res.id,dish,at:new Date().toISOString().slice(0,10)});}
-    const cur=items.find(x=>x._id===phTarget._id)||phTarget;
+    const cur=findR(phTarget._id)||phTarget;
     await db.collection("restaurants").doc(cur._id).update({photos:[...(cur.photos||[]),...added]});
     phDlg.close();toast(`已加入 ${added.length} 張照片`);
   }catch(x){err.hidden=false;err.textContent={too_large:"照片太大（上限 20MB），請換一張。",unsupported_type:"這個檔案格式不支援，請用 JPG、PNG 或 WebP。",quota_or_state:"照片儲存空間已滿。",rate_limited:"上傳太頻繁，稍等一下再試。"}[x?.code]||"上傳失敗（"+(x?.code||"未知錯誤")+"），請稍後再試。";
-    if(added.length){const cur=items.find(y=>y._id===phTarget._id)||phTarget;try{await db.collection("restaurants").doc(cur._id).update({photos:[...(cur.photos||[]),...added]})}catch(_){}}}
+    if(added.length){const cur=findR(phTarget._id)||phTarget;try{await db.collection("restaurants").doc(cur._id).update({photos:[...(cur.photos||[]),...added]})}catch(_){}}}
   finally{btn.disabled=false;btn.textContent="上傳"}
 };
 function openLb(rid,pid){
-  const r=items.find(x=>x._id===rid);const p=(r?.photos||[]).find(x=>x.id===pid);if(!p)return;
+  const r=findR(rid);const p=(r?.photos||[]).find(x=>x.id===pid);if(!p)return;
   $("#lbImg").src=blob(p.id);$("#lbImg").alt=p.dish||r.name;$("#lbCap").textContent=`${r.name}${p.dish?"｜"+p.dish:""}${p.at?"｜"+p.at:""}`;
   const act=$("#lbAct");
   const base=()=>{act.innerHTML=`${assets?`<button type="button" class="btn danger" id="lbDel">刪除照片</button>`:""}<button type="button" class="btn" id="lbClose">關閉</button>`;
@@ -1218,15 +1233,8 @@ async function maybeImport(){
   }catch(err){console.log("import",err);importMsg("加入新店家暫停（"+(err&&err.code||"錯誤")+"），重新整理頁面即可接續，已加入 "+n+" 家")}
   finally{importing=false;render()}
 }
+$("#built").textContent=META.built;
 render();
-(async()=>{
-  const TPY=/鐵板燒|鉄板焼|鐵板料理|鉄板料理|鉄板料亭|鐵板廚房|鐵板饌|醬燒鐵板|鐵板食堂|teppan/i;
-  try{
-    const res=await fetch("data/index.json",{cache:"no-cache"});const js=await res.json();
-    items=js.items.map(r=>{if(r.category!=="鐵板燒"&&(TPY.test(r.name||"")||/鐵板/.test(r.google_category||"")))r.category="鐵板燒";return r});
-    items.forEach(applyMine);itemsVer++;itemsLoaded=true;$("#built").textContent=js.built||"";render();
-  }catch(e){$("#count").textContent="資料讀取失敗，請重新整理。"}
-})();
 
 /* lock background scroll while any dialog is open (iOS-safe) */
 (function(){let y=0,locked=false;
