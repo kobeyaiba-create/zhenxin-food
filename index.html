@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="build" content="1798027591"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="build" content="1798033938"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4">
@@ -1092,7 +1092,7 @@ const cnt=x=>x.e.reduce((n,[s,w])=>n+w,0)+(x.q[0]-x.q[1])*.2;const el=$("#drinks
     <p class="dk-in">只看大家對「這杯茶」的評價：實喝對比、票選和討論串佔 70 分，各門市 Google 評分佔 30 分。網路聲量榜和業配文不採計。點品牌可以看每一條依據。</p>
     ${a.length?`<ol class="dk-list">${a.map(row).join("")}</ol>`:""}
     ${b.length?`<h2 class="dk-h">${a.length?"候選名單":esc(D.names[T])+"的證據還不夠排名"}</h2><p class="hint">指名評論太少，先不給名次和分數，等資料補齊再排。</p><ol class="dk-list">${b.map(x=>row(x,-1)).join("")}</ol>`:""}
-    <p class="hint" style="margin-top:18px">資料更新 ${esc(D.upd)}，參考 ${Object.keys(D.src).length} 份討論與評比、${D.stores.toLocaleString()} 家門市。較舊的討論權重較低。口味因人而異，同品牌各分店也可能不同。</p>`}`;
+    <p class="hint" style="margin-top:18px">資料更新 ${esc(D.upd)}，參考 ${Object.keys(D.src).length} 份討論與評比。門市評分來自 ${D.counties||22} 縣市 ${D.stores.toLocaleString()} 家飲料店，其中 ${(D.inbrand||0).toLocaleString()} 家屬於列出的 ${D.brands||""} 個品牌；Google 搜尋有筆數上限，不是全台每一家都收到。較舊的討論權重較低。口味因人而異，同品牌各分店也可能不同。</p>`}`;
     el.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{T=b.dataset.t;draw()})}
   async function go(on){document.body.classList.toggle("drink",on);$("#drinkBtn").setAttribute("aria-pressed",on);$("#foodBtn").setAttribute("aria-pressed",!on);
     history.replaceState(null,"",on?"#drinks":location.pathname+location.search);
