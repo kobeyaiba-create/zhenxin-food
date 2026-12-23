@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="build" content="1797960409"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="build" content="1797999207"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4">
@@ -715,7 +715,6 @@ function zx(r){
     if(t>=30){const s1=h[0]/t,s5=h[4]/t,low=(h[0]+h[1])/t;
       const pen=-Math.min(10,Math.max(0,(low-.12)*80));
       polar=s1>=.12&&s5>=.55;
-      if(s5>=.85&&(h[2]+h[3])/t<.1){parts.push(["五星比例異常",`五星 ${(s5*100).toFixed(0)}%、三四星僅 ${((h[2]+h[3])/t*100).toFixed(0)}%，像評論活動灌出來的`,-12]);sc-=12}
       parts.push(["星等分布",`五星 ${(s5*100).toFixed(0)}%・一二星 ${(low*100).toFixed(0)}%${polar?"（兩極）":""}`,Math.round(pen)]);sc+=pen}}
   const tr=trend(r);
   if(tr&&!tr.wait&&tr.kind!=="flat"){const d=tr.kind==="good"?6:-12;parts.push(["近期趨勢",tr.kind==="good"?`近期好評多 +${tr.good}`:`近期負評多 +${tr.bad}`,d]);sc+=d}
