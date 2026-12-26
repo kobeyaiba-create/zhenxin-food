@@ -1,2 +1,2 @@
-(async()=>{const W=window;const L=await fetch('https://raw.githubusercontent.com/kobeyaiba-create/zhenxin-food/c803b9568e51bbd10640cacf464a48d7492a9885/data/rq.json').then(r=>r.json());W.CS6={n:L.length};
+(async()=>{const W=window;const L=await fetch('https://raw.githubusercontent.com/kobeyaiba-create/zhenxin-food/93fd69da6e23c54a96b1e5e19c2910633a100c54/data/rq.json').then(r=>r.json());W.CS6={n:L.length};
 (async()=>{while(HS.done!==1){if(HS.e429)return;await sl2(3000)}await sl2(3500);W.CK=L;W.CS={i:0,n:L.length,hit:0,none:0,err:0,e429:0,done:0,have:L.filter(c=>CR[c[0]]).length,t0:Date.now()};W.CK6=1;CRUN()})();W.BOOT4=1})()
