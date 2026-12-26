@@ -1,0 +1,5 @@
+(async()=>{const W=window;W.G0=W.G0||W.GMZ0;W.HOLD=1;W.GMZ0=async(...a)=>{if(a[4]!==40000)while(HOLD)await sl2(2000);return G0(...a)};
+W.XS={i:0,n:0,ok:0,q:0,nf:0,err:0,e429:0,done:0,t0:Date.now()};const hv=new Set(Object.keys(QX).map(k=>k.split(':')[1]));const nfx=new Set((await ALL('st')).NFX||[]);const L=RV.slice(0,798).filter(x=>!hv.has(x[0])&&!nfx.has(x[0]));XS.n=L.length;
+W.XRUN=async()=>{await sl2(8000);let b=[];for(;XS.i<L.length;XS.i++){const [g,n,ct,la,lo]=L[XS.i];let j;try{j=await GMZ0(n+' '+ct,lo,la,0,40000)}catch(e){XS.err++;await sl2(6000);continue}await sl2(3200+Math.random()*900);if(j.err){if(j.err==429){XS.e429=1;return}XS.err++;continue}
+const h=LS(j).find(y=>y[10]&&y[10].endsWith(g));if(!h){XS.nf++;nfx.add(g);await PUT('st','NFX',[...nfx]);continue}const p=PARSE(h);QX[p.g]={q:p.q.slice(0,5),gf:p.gf,sus:p.sus,h:p.h,r:p.r,v:p.v,c:p.closed?1:TC(h)?2:0};XS.ok++;if(p.q.length)XS.q++;b.push([p.g,QX[p.g]]);if(b.length>=5){await PUTS('qx',b);b=[]}}
+if(b.length)await PUTS('qx',b);XS.done=1;HOLD=0};XRUN();W.BOOT3=1})()
