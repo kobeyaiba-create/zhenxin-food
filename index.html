@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="build" content="1798425000"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="build" content="1798431762"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4">
@@ -397,6 +397,13 @@ dialog{border-radius:26px}
 #drinks[data-k="new"]{--t1:#ffc2d8;--t2:#8b6cff}
 .dk-tabs .tk-new{grid-column:1/-1;flex-direction:row;justify-content:flex-start;text-align:left;gap:12px;padding:8px 18px;margin-top:4px;background:linear-gradient(100deg,#ffc2d8,#ffe08a)}
 .dk-tabs .tk-new b{display:block;font:400 19px/1.3 var(--display)}.dk-tabs .tk-new small{font-weight:400;font-size:12.5px;color:#5d4238}
+.dk-tabs .tk-loc{background:linear-gradient(100deg,#b9f0dc,#bfe0ff)}
+.lc-c{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.lc-l{list-style:none;margin:12px 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px}
+.lc-l li{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.lc-l li>div{min-width:0}.lc-l b{font-size:16.5px}.lc-l p{margin:4px 0 0}
+.lc-i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:#ffe08a;color:#5d4238}
+.lc-d{font-weight:700;color:light-dark(#0b5c49,#8fe8c8)}.lc-w{font-size:14.5px}.lc-m{font-size:13px;color:var(--muted)}
 .nw-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px;margin:10px 0 22px}
 .nw{background:var(--surface);border-radius:20px;padding:15px 18px;box-shadow:0 2px 0 var(--line);display:flex;flex-direction:column;gap:7px}
 .nw p{margin:0;font-size:14.5px;line-height:1.6}.nw p.b{color:var(--muted)}
@@ -1071,6 +1078,12 @@ $("#list").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.t
   const srcA=x=>x.src.map(k=>`<a href="${esc(NW.src[k][1])}" target="_blank" rel="noopener">${esc(NW.src[k][0])}</a>`).join("、");
   const nwHead=(x,t)=>`<div class="nw-h"><span><b class="bn">${esc(x.b)}</b><span class="nm">${esc(x.i)}</span></span>${t?`<span class="nw-t">${esc(t)}</span>`:""}</div>`;
   const nwP=x=>x.p?`<span>💰 ${esc(x.p)} 元</span>`:`<span>💰 價格未查到</span>`;
+  let LC=null,LCITY="";
+  function locHtml(){if(!LC)return '<p class="empty">在地小店資料讀取失敗，請重新整理再試一次。</p>';const cs=Object.keys(LC.c);if(!cs.includes(LCITY)){let w="";try{w=F.city}catch(e){}LCITY=cs.includes(w)?w:"台中市"}
+    const L=LC.c[LCITY];return `<p class="dk-in">不是大連鎖，但客人評論有點名好喝的在地小店，直接照著點。每一杯都是從店家的 Google 評論裡挑出來的。</p>
+    <div class="lc-c" role="group" aria-label="縣市">${cs.map(c=>`<button type="button" class="chip" data-lc="${esc(c)}" aria-pressed="${c===LCITY}">${esc(c)}</button>`).join("")}</div>
+    <h2 class="dk-h">${esc(LCITY)} ${L.length} 家</h2><ol class="lc-l">${L.map((x,i)=>`<li><span class="lc-i">${i+1}</span><div><b>${esc(x.n)}</b><p class="lc-d">點這杯：${esc(x.d)}</p><p class="lc-w">${esc(x.w)}</p><p class="lc-m">${esc(x.a)}　Google ${x.r.toFixed(1)} 分・${x.v.toLocaleString()} 則　<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.q+" "+LCITY)}" target="_blank" rel="noopener">看地圖</a></p></div></li>`).join("")}</ol>
+    <p class="hint">資料更新 ${esc(LC.upd)}，依 Google 評分和評論數排序。推薦的飲料來自少數幾則評論，是參考不是評比；已排除用贈品換五星好評和看起來暫停營業的店。連江縣目前沒有符合條件的店。</p>`}
   function newHtml(){if(!NW)return '<p class="empty">新口味資料讀取失敗，請重新整理再試一次。</p>';const td=new Date(Date.now()+288e5).toISOString().slice(0,10);
     return `<p class="dk-in">新聞稿都說好喝，所以這裡把「真的有人喝過」和「剛上市、還沒人評」分開。新品評價少，先不打分數。</p>
     <h2 class="dk-h">😋 有人喝過，推薦</h2><div class="nw-g">${NW.tried.map(x=>`<article class="nw ok">${nwHead(x,x.lab)}<p>👍 ${esc(x.good)}</p><p class="b">👎 ${esc(x.bad)}</p><div class="nw-m">${nwP(x)}<span>${esc(x.k)}</span></div><div class="nw-s">依據：${srcA(x)}</div></article>`).join("")}</div>
@@ -1087,15 +1100,15 @@ const cnt=x=>x.e.reduce((n,[s,w])=>n+w,0)+(x.q[0]-x.q[1])*.2;const el=$("#drinks
     ${x.f?`<div class="cwarn">食安紀錄：${esc(x.f[0])}。<a href="${esc(x.f[1])}" target="_blank" rel="noopener">新聞來源</a>（只提醒，不扣分）</div>`:""}
     <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.b)}" target="_blank" rel="noopener">找附近的${esc(x.b)}</a></div></details></li>`};
   function draw(){const L=D.rank[T]||[];let a=L.filter(x=>x.c!=="低");if(a.length<3)a=[];const b=L.filter(x=>!a.includes(x)).sort((x,y)=>cnt(y)-cnt(x));
-    el.dataset.k=T;el.innerHTML=`<div class="dk-tabs" role="group" aria-label="茶種">${Object.entries(D.names).map(([k,n])=>`<button type="button" class="chip tk-${k}" data-t="${k}" aria-pressed="${k===T}"><i>${ic({o:"oolong",b:"black",g:"green",p:"boba"}[k])}</i>${esc(n)}</button>`).join("")}<button type="button" class="chip tk-new" data-t="new" aria-pressed="${T==="new"}"><i>${ic("newcup")}</i><span><b>特色新口味推薦</b><small>有人喝過的、剛上市的，分開看</small></span></button></div>${T==="new"?newHtml():`
+    el.dataset.k=T;el.innerHTML=`<div class="dk-tabs" role="group" aria-label="茶種">${Object.entries(D.names).map(([k,n])=>`<button type="button" class="chip tk-${k}" data-t="${k}" aria-pressed="${k===T}"><i>${ic({o:"oolong",b:"black",g:"green",p:"boba"}[k])}</i>${esc(n)}</button>`).join("")}<button type="button" class="chip tk-new" data-t="new" aria-pressed="${T==="new"}"><i>${ic("newcup")}</i><span><b>特色新口味推薦</b><small>有人喝過的、剛上市的，分開看</small></span></button><button type="button" class="chip tk-new tk-loc" data-t="loc" aria-pressed="${T==="loc"}"><i>${ic("boba")}</i><span><b>各地在地小店</b><small>21 縣市，每家推薦點哪一杯</small></span></button></div>${T==="new"?newHtml():T==="loc"?locHtml():`
     <p class="dk-in">只看大家對「這杯茶」的評價：實喝對比、票選和討論串佔 70 分，各門市 Google 評分佔 30 分。網路聲量榜和業配文不採計。點品牌可以看每一條依據。</p>
     ${a.length?`<ol class="dk-list">${a.map(row).join("")}</ol>`:""}
     ${b.length?`<h2 class="dk-h">${a.length?"候選名單":esc(D.names[T])+"的證據還不夠排名"}</h2><p class="hint">指名評論太少，先不給名次和分數，等資料補齊再排。</p><ol class="dk-list">${b.map(x=>row(x,-1)).join("")}</ol>`:""}
     <p class="hint" style="margin-top:18px">資料更新 ${esc(D.upd)}，參考 ${Object.keys(D.src).length} 份討論與評比。門市評分來自 ${D.counties||22} 縣市 ${D.stores.toLocaleString()} 家飲料店，其中 ${(D.inbrand||0).toLocaleString()} 家屬於列出的 ${D.brands||""} 個品牌；Google 搜尋有筆數上限，不是全台每一家都收到。較舊的討論權重較低。口味因人而異，同品牌各分店也可能不同。</p>`}`;
-    el.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{T=b.dataset.t;draw()})}
+    el.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{T=b.dataset.t;draw()});el.querySelectorAll("[data-lc]").forEach(b=>b.onclick=()=>{LCITY=b.dataset.lc;draw()})}
   async function go(on){document.body.classList.toggle("drink",on);$("#drinkBtn").setAttribute("aria-pressed",on);$("#foodBtn").setAttribute("aria-pressed",!on);
     history.replaceState(null,"",on?"#drinks":location.pathname+location.search);
-    if(on&&!D){el.innerHTML='<p class="empty">讀取中…</p>';try{[D,NW]=await Promise.all([fetch("data/drinks.json",{cache:"no-cache"}).then(r=>r.json()),fetch("data/drinks_new.json",{cache:"no-cache"}).then(r=>r.json()).catch(()=>null)]);draw()}catch(e){el.innerHTML='<p class="empty">飲料資料讀取失敗，請重新整理再試一次。</p>'}}}
+    if(on&&!D){el.innerHTML='<p class="empty">讀取中…</p>';try{[D,NW,LC]=await Promise.all([fetch("data/drinks.json",{cache:"no-cache"}).then(r=>r.json()),fetch("data/drinks_new.json",{cache:"no-cache"}).then(r=>r.json()).catch(()=>null),fetch("data/drinks_local.json",{cache:"no-cache"}).then(r=>r.json()).catch(()=>null)]);draw()}catch(e){el.innerHTML='<p class="empty">飲料資料讀取失敗，請重新整理再試一次。</p>'}}}
   $("#drinkBtn").onclick=()=>go(true);$("#foodBtn").onclick=()=>go(false);if(location.hash==="#drinks")go(true)})();
 $("#moreBtn").onclick=()=>{shown+=60;render()};
 $("#stOpenBtn").onclick=()=>{F.now=!F.now;saveF();render()};
