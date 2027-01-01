@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="build" content="1798776352"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="build" content="1798776548"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4">
@@ -586,7 +586,12 @@ const DISHES=["牛肉麵","日式拉麵","拌麵","滷肉飯","肉羹麵","肉�
 const DISH_SYN={"滷肉飯":["滷肉飯","魯肉飯","肉燥飯"],"肉羹麵":["肉羹","肉焿","肉庚"],"小籠包":["小籠包","湯包"],"擀麵":["擀麵","桿麵"],"港式點心":["港點","港式點心","飲茶","燒賣","蝦餃","腸粉","叉燒包","流沙包","奶黃包","茶樓","點點心","添好運"],"鴨肉飯":["鴨肉飯","鴨肉麵","鴨肉冬粉"],"粄條":["粄條","板條"],"麻辣鍋":["麻辣鍋","麻辣火鍋"],"丼飯":["丼"],"燒肉":["燒肉","焼肉"],"串燒":["串燒","串烤","烤串","燒鳥","焼き鳥"],"水餃":["水餃","餃子"],"米糕":["米糕","筒仔米糕"],"雞肉飯":["雞肉飯","火雞肉飯"],"咖哩":["咖哩","咖喱"],"拌麵":["拌麵","伴麵","乾麵","乾拌麵","撈麵"],"牛肉麵":["牛肉麵","牛肉湯麵","牛肉拌麵"]};
 let customDishes=[];
 const dishText=r=>(r._dt??=[r.name,r.verdict,r.notes,r.mk,...(r.signature||[]),...(r.pros||[]),...(r.menu||[]).flatMap(s=>[s.section,...(s.items||[]).map(i=>i.name)])].join(" "));
-const hasDish=(r,d)=>{const m=(r._hd??={});if(d in m)return m[d];const t=dishText(r);if(d==="港式點心"&&r.cuisine==="港式"&&/點心|飲茶|茶樓|酒樓/.test(t))return m[d]=true;if(d==="燒肉")return m[d]=r.category==="燒肉"||/燒肉|焼肉|銅盤烤肉|韓[式國]烤肉/.test(t.replace(/紅燒肉|燒肉[飯粽圓]/g,""));if(d==="日式拉麵")return m[d]=r.category==="拉麵"||/ラーメン|らーめん|つけ麺|沾麵|豚骨拉麵|雞白湯拉麵|味噌拉麵|醬油拉麵/.test(t);return m[d]=(DISH_SYN[d]||[d]).some(k=>t.includes(k))};
+const isBrunch=r=>/早午餐|早餐/.test((r.category||"")+(r.google_category||""));
+const coreText=r=>(r._ct??=[r.name,r.verdict,...(r.signature||[])].join(" "));
+/* 品項只認店名、招牌、簡介，或菜單 1/4 以上都是它；菜單裡只有一道不算 */
+const menuMain=(r,K)=>{const m=(r.mk||"").split(" ").filter(Boolean),n=m.filter(i=>K.some(k=>i.includes(k))).length;return n>1&&n/m.length>=.25};
+const friedChk=r=>/炸[雞鷄]|肯德基|KFC|頂呱呱|胖老爹|德州美墨|bb\.?q|bhc|香香雞|21\s?PLUS/i.test(r.name)||(/炸雞/.test(r.google_category||"")&&/炸雞|雞排|[鹹鹽]酥雞/.test(coreText(r)))||(!isBrunch(r)&&((r.signature||[]).some((s,i)=>(i===0||/台式小吃|韓式/.test(r.category))&&/炸雞(?![腿排柳塊球肉丁皮])/.test(s)&&!/唐揚|[飯麵堡餅丼]|吐司|三明治|咖哩|便當|定食/.test(s))||/炸雞(專賣|專門|連鎖|品牌|速食|店(?!好吃))/.test(r.verdict||"")||menuMain(r,["炸雞"])));
+const hasDish=(r,d)=>{const m=(r._hd??={});if(d in m)return m[d];if(!DISHES.includes(d))return m[d]=dishText(r).includes(d);const t=coreText(r),K=DISH_SYN[d]||[d];if(d==="炸雞")return m[d]=friedChk(r);if(d==="港式點心"&&r.cuisine==="港式"&&/點心|飲茶|茶樓|酒樓/.test(t))return m[d]=true;if(d==="燒肉")return m[d]=r.category==="燒肉"||/燒肉|焼肉|銅盤烤肉|韓[式國]烤肉/.test(t.replace(/紅燒肉|燒肉[飯粽圓]/g,""));if(d==="日式拉麵")return m[d]=r.category==="拉麵"||/ラーメン|らーめん|つけ麺|沾麵|豚骨拉麵|雞白湯拉麵|味噌拉麵|醬油拉麵/.test(t);return m[d]=K.some(k=>t.includes(k))||menuMain(r,K)};
 let shown=60,lastSig="",itemsVer=0,dishCache={k:""};
 let items=[], db=null, assets=null, canWrite=false, editing=null, phTarget=null;
 const imgQ=(r,dish)=>"https://www.google.com/search?tbm=isch&q="+encodeURIComponent([r.name.replace(/\s+[^\s]*店$/,""),dish||"台中"].join(" "));
