@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="build" content="1798778477"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="build" content="1798778659"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4">
@@ -582,7 +582,7 @@ const $=s=>document.querySelector(s);
 const HE="合菜餐廳",inCat=(r,c)=>c===HE?!!r.he:r.category===c;
 const BASE_CATS=[HE,"冰品甜品","拉麵","日式料理","排餐","鐵板燒","燒肉","烤肉店","居酒屋串燒","火鍋","韓式","炒飯","中式","海鮮","台式小吃","西式"];
 const BASE_CUI=["日式","台式","韓式","中式","港式","美式","義式","泰式"];
-const DISHES=["牛肉麵","日式拉麵","拌麵","滷肉飯","肉羹麵","肉圓","炒飯","擔仔麵","米糕","鍋燒意麵","餛飩","水餃","小籠包","鴨肉飯","雞肉飯","豬腳","臭豆腐","粄條","米粉","擀麵","鰻魚飯","丼飯","咖哩","壽司","牛排","燒肉","串燒","羊肉爐","麻辣鍋","烤鴨","港式點心","炸雞","雞排鹹酥雞","水煎包","碗粿","蚵仔煎"];
+const DISHES=["牛肉麵","日式拉麵","拌麵","滷肉飯","肉羹麵","肉圓","豆花","剉冰","紅豆餅","炒飯","擔仔麵","米糕","鍋燒意麵","餛飩","水餃","小籠包","鴨肉飯","雞肉飯","豬腳","臭豆腐","粄條","米粉","擀麵","鰻魚飯","丼飯","咖哩","壽司","牛排","燒肉","串燒","羊肉爐","麻辣鍋","烤鴨","港式點心","炸雞","雞排鹹酥雞","水煎包","碗粿","蚵仔煎","湯圓芋圓","仙草","雞蛋糕","冰淇淋","鬆餅","蛋糕甜點","地瓜球"];
 const DISH_SYN={"滷肉飯":["滷肉飯","魯肉飯","肉燥飯"],"肉羹麵":["肉羹","肉焿","肉庚"],"小籠包":["小籠包","湯包"],"擀麵":["擀麵","桿麵"],"港式點心":["港點","港式點心","飲茶","燒賣","蝦餃","腸粉","叉燒包","流沙包","奶黃包","茶樓","點點心","添好運"],"鴨肉飯":["鴨肉飯","鴨肉麵","鴨肉冬粉"],"粄條":["粄條","板條"],"麻辣鍋":["麻辣鍋","麻辣火鍋"],"丼飯":["丼"],"燒肉":["燒肉","焼肉"],"串燒":["串燒","串烤","烤串","燒鳥","焼き鳥"],"水餃":["水餃","餃子"],"米糕":["米糕","筒仔米糕"],"雞肉飯":["雞肉飯","火雞肉飯"],"咖哩":["咖哩","咖喱"],"拌麵":["拌麵","伴麵","乾麵","乾拌麵","撈麵"],"牛肉麵":["牛肉麵","牛肉湯麵","牛肉拌麵"]};
 let customDishes=[];
 const dishText=r=>(r._dt??=[r.name,r.verdict,r.notes,r.mk,...(r.signature||[]),...(r.pros||[]),...(r.menu||[]).flatMap(s=>[s.section,...(s.items||[]).map(i=>i.name)])].join(" "));
@@ -595,7 +595,11 @@ const menuMain=(r,K)=>{if(isBrunch(r))return false;const m=(r.mk||"").split(" ")
 const friedChk=r=>/炸[雞鷄]|肯德基|KFC|頂呱呱|胖老爹|德州美墨|bb\.q|BBQ\s*(CHICKEN|炸雞)|bhc|香香雞|21\s?PLUS/i.test(r.name)||(/炸雞/.test(r.google_category||"")&&/炸雞|雞排|[鹹鹽]酥雞/.test(r.name+r.verdict+(r.signature||[])))||(!isBrunch(r)&&((r.signature||[]).some((s,i)=>(i===0&&r.category!=="西式"||i<2&&/台式小吃|韓式/.test(r.category)||r.category==="韓式")&&/炸雞(?![腿排柳塊球肉丁皮])/.test(s)&&!/唐揚|[飯麵堡餅丼]|吐司|三明治|咖哩|便當|定食/.test(s))||/炸雞(專賣|專門|連鎖|品牌|速食|店(?!好吃))/.test(r.verdict||"")||menuMain(r,["炸雞"])));
 const CUTLET=/[雞鷄]排|[鹹鹽咸塩]酥[雞鷄]|[鹹鹽]水雞排/;
 const cutletChk=r=>!/排餐|鐵板燒|火鍋|燒肉|拉麵|西式/.test(r.category)&&!isBrunch(r)&&(CUTLET.test(r.name.replace(/[雞鷄]排[飯麵骨]/g,""))&&!/牛排|便當|[雞鷄]排飯|[雞鷄]排麵/.test(r.name)||/台式小吃/.test(r.category)&&!/牛排|便當|餐盒|燒臘|飯|麵/.test(r.name)&&(r.signature||[]).slice(0,2).some(s=>CUTLET.test(s)&&!/[飯麵堡餅]|吐司|三明治|咖哩|便當|定食/.test(s)));
-const hasDish=(r,d)=>{const m=(r._hd??={});if(d in m)return m[d];if(!DISHES.includes(d))return m[d]=dishText(r).includes(d);const t=coreText(r),K=DISH_SYN[d]||[d];if(d==="炸雞")return m[d]=friedChk(r);if(d==="雞排鹹酥雞")return m[d]=cutletChk(r);if(d==="港式點心"&&r.cuisine==="港式"&&/點心|飲茶|茶樓|酒樓/.test(t))return m[d]=true;if(d==="燒肉")return m[d]=yakiChk(r);if(d==="日式拉麵")return m[d]=r.category==="拉麵"||/ラーメン|らーめん|つけ麺|沾麵|豚骨拉麵|雞白湯拉麵|味噌拉麵|醬油拉麵/.test(t);return m[d]=K.some(k=>t.includes(k))||menuMain(r,K)};
+/* 甜品品項：冰品甜品類看店名和招牌；其他類要店名就寫、或招牌第一樣就是 */
+const SWEET={"豆花":/豆花/,"剉冰":/[剉刨挫銼]冰|雪花冰|雪冰|綿綿冰|八寶冰|芒果冰|牛奶冰|冰店|冰菓|冰果|冰品/,"湯圓芋圓":/湯圓|芋圓|粉圓|甜湯|紅豆湯|花生湯/,"仙草":/仙草/,"紅豆餅":/紅豆餅|車輪[餅燒]|輪餅|今川燒|大判燒/,"雞蛋糕":/雞蛋糕/,"冰淇淋":/冰淇淋|霜淇淋|雪糕|gelato|義式冰/i,"鬆餅":/鬆餅|waffle|pancake|パンケーキ/i,"蛋糕甜點":/(?<!雞)蛋糕|甜點|千層(?!豬排|麵|蛋餅)|提拉米蘇|巴斯克|塔派|布丁|可麗露|舒芙蕾|patisserie/i,"地瓜球":/地瓜球/};
+const sweetChk=(r,d)=>{const X=SWEET[d],S0=r.signature||[],S=S0.filter(s=>!/^(豆花甜湯|冰品|蛋糕甜點|甜品)$/.test(s)),P=S0[0],n=r.name;/* 統一填的標籤只在店名也對得上時才算 */
+if(r.category==="冰品甜品"&&S.length<S0.length){const ice=/冰淇淋|霜淇淋|gelato|雪糕/i.test(n);if(d==="剉冰"&&P==="冰品"&&/冰/.test(n)&&!ice)return true;if(d==="湯圓芋圓"&&P==="豆花甜湯"&&/甜湯|綠豆|紅豆|圓仔|燒麻糬/.test(n))return true;if(d==="蛋糕甜點"&&P==="蛋糕甜點")return !/紅豆餅|車輪餅|輪餅|今川燒|雞蛋糕|雞蛋燒|麻糬|豆花|冰/.test(n)}if(r.category==="冰品甜品")return X.test(r.name)||S.some(s=>X.test(s));if(/冰淇淋|蛋糕甜點/.test(d))return false;if(/火鍋|排餐|鐵板燒|燒肉|炒飯/.test(r.category))return false;if(d==="鬆餅")return /鬆餅屋|鬆餅專|荷蘭小鬆餅|小鬆餅/.test(r.name);return X.test(r.name)||(!isBrunch(r)&&S.length>0&&X.test(S[0]))};
+const hasDish=(r,d)=>{const m=(r._hd??={});if(d in m)return m[d];if(!DISHES.includes(d))return m[d]=dishText(r).includes(d);const t=coreText(r),K=DISH_SYN[d]||[d];if(d==="炸雞")return m[d]=friedChk(r);if(SWEET[d])return m[d]=sweetChk(r,d);if(d==="雞排鹹酥雞")return m[d]=cutletChk(r);if(d==="港式點心"&&r.cuisine==="港式"&&/點心|飲茶|茶樓|酒樓/.test(t))return m[d]=true;if(d==="燒肉")return m[d]=yakiChk(r);if(d==="日式拉麵")return m[d]=r.category==="拉麵"||/ラーメン|らーめん|つけ麺|沾麵|豚骨拉麵|雞白湯拉麵|味噌拉麵|醬油拉麵/.test(t);return m[d]=K.some(k=>t.includes(k))||menuMain(r,K)};
 let shown=60,lastSig="",itemsVer=0,dishCache={k:""};
 let items=[], db=null, assets=null, canWrite=false, editing=null, phTarget=null;
 const imgQ=(r,dish)=>"https://www.google.com/search?tbm=isch&q="+encodeURIComponent([r.name.replace(/\s+[^\s]*店$/,""),dish||"台中"].join(" "));
@@ -632,7 +636,7 @@ function renderDish(base){
   const list=all.map(d=>[d,dishCache.m.get(d)||0]).filter(([d,n])=>n>0||customDishes.includes(d)||FL(F.dish).includes(d));
   const mk=(label,pressed,on)=>{const b=document.createElement("button");b.type="button";b.className="chip";b.setAttribute("aria-pressed",String(pressed));b.innerHTML=label;b.onclick=on;el.append(b);return b};
   mk("全部",!F.dish,()=>{F.dish="";saveF();render()});
-  const ord=d=>{const i=DISHES.indexOf(d);return i<0?-1:i};list.sort((x,y)=>ord(x[0])-ord(y[0]));
+  const swF=FL(F.cat).includes("冰品甜品");const ord=d=>{const i=DISHES.indexOf(d);return i<0?-1:swF&&SWEET[d]?i-1000:i};list.sort((x,y)=>ord(x[0])-ord(y[0]));
   const LIM=12,more=list.length>LIM;
   const shown=(F.dishMore||!more)?list:list.filter(([d],i)=>i<LIM||FL(F.dish).includes(d));
   shown.forEach(([d,n])=>{
